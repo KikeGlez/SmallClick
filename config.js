@@ -58,7 +58,9 @@ window.SC_CONFIG = {
       built_es: ["Sitio bilingüe, español e inglés", "Cotizador instantáneo por invitados y ciudad", "Reservas por WhatsApp, mensaje, correo o teléfono", "Reseñas reales de Yelp y menú completo"],
       result_en: "",                        // ej. "40 quote requests in the first month" (solo datos reales)
       result_es: "",
-      quote_en: "", quote_es: "", quote_by: "" // frase real del cliente, ej. quote_by: "Víctor, owner"
+      quote_en: "They really listened to what I wanted and turned my vision into an awesome website.",
+      quote_es: "De verdad escucharon lo que yo quería y convirtieron mi visión en una página increíble.",
+      quote_by: "" // opcional: quién lo dijo, ej. "Víctor, owner"
     },
     {
       name: "Enzymatic Games",
@@ -70,10 +72,61 @@ window.SC_CONFIG = {
       url: "https://kikeglez.github.io/encymatic-games/",
       built_en: ["Game catalog with Google Play links", "Embedded trailer", "Team, news and app privacy policy"],
       built_es: ["Catálogo de juegos con enlaces a Google Play", "Tráiler integrado", "Equipo, noticias y política de privacidad de la app"],
-      result_en: "", result_es: ""
+      result_en: "", result_es: "",
+      quote_en: "They know what to do to improve your brand.",
+      quote_es: "Saben qué hacer para mejorar tu marca.",
+      quote_by: ""
     }
   ],
 
-  // 10) Segundos antes de que aparezca el popup de cotización (0 = nunca automático)
+  // 10) Reseñas de clientes (solo reales). Se muestran en la sección "Reseñas" y arriba, junto a los botones.
+  //     lang = idioma en que te la escribieron ("en" o "es"); la otra versión muestra "Traducido".
+  //     name / role = quién la escribió (opcional). photo = foto o logo en portfolio/ (opcional; si no, salen iniciales).
+  //     Con 3 o más reseñas, la sección se vuelve una fila que se desliza.
+  //     fullReviews: false = las reseñas largas muestran el inicio + botón "Leer reseña completa".
+  //                  true  = se ven siempre completas.
+  fullReviews: false,
+  reviews: [
+    {
+      business: "Tacos El Vitor",
+      name: "", role_en: "Owner", role_es: "Dueño",
+      about_en: "Taco catering · Hayward, CA",
+      about_es: "Taquizas · Hayward, CA",
+      photo: "",
+      stars: 5,
+      lang: "en",
+      url: "https://kikeglez.github.io/tacos-el-vitor/",
+      headline_en: "My business is now showing up on Google.",
+      headline_es: "Mi negocio ya aparece en Google.",
+      text_en: [
+        "I was looking for a way to make my small business stand out, attract more customers, and get more bookings, but I honestly didn’t know where to start. That’s when Small Click reached out and suggested creating a website for my business. I shared my ideas, explained exactly what I wanted the website to showcase, and they went above and beyond my expectations!",
+        "Thanks to Small Click, my business is now showing up on Google, and I’m receiving tons of emails and messages from potential customers in the San Francisco area. That’s exactly what I was hoping for!",
+        "A huge thank-you to Small Click for being affordable, professional, helpful, patient, and open to all my ideas. They really listened to what I wanted and turned my vision into an awesome website that is already making a difference for my business.",
+        "If you’re a small business owner looking to grow your business and build an online presence, I highly recommend Small Click! You won’t regret it."
+      ],
+      text_es: [
+        "Buscaba la manera de que mi pequeño negocio destacara, atrajera más clientes y consiguiera más reservaciones, pero sinceramente no sabía por dónde empezar. Fue entonces cuando Small Click me contactó y me sugirió crear una página web para mi negocio. Les compartí mis ideas, les expliqué exactamente lo que quería mostrar en la página, ¡y superaron mis expectativas!",
+        "Gracias a Small Click, mi negocio ya aparece en Google y estoy recibiendo muchísimos correos y mensajes de clientes potenciales en el área de San Francisco. ¡Eso es exactamente lo que esperaba!",
+        "Mil gracias a Small Click por ser accesibles, profesionales, serviciales, pacientes y abiertos a todas mis ideas. De verdad escucharon lo que yo quería y convirtieron mi visión en una página increíble que ya está haciendo la diferencia en mi negocio.",
+        "Si tienes un pequeño negocio y quieres crecer y tener presencia en internet, ¡te recomiendo muchísimo Small Click! No te vas a arrepentir."
+      ]
+    },
+    {
+      business: "Enzymatic Games",
+      name: "", role_en: "", role_es: "",
+      about_en: "Indie game studio · Google Play",
+      about_es: "Estudio de videojuegos · Google Play",
+      photo: "",
+      stars: 5,
+      lang: "es",
+      url: "https://kikeglez.github.io/encymatic-games/",
+      headline_en: "I found what I was looking for here.",
+      headline_es: "Lo que buscaba lo encontré aquí.",
+      text_en: ["I found what I was looking for here. They’re very intuitive and proactive, and they know what to do to improve your brand. Thank you so much, SmallClick!"],
+      text_es: ["Lo que buscaba lo encontré aquí. Son muy intuitivos, propositivos y saben qué hacer para mejorar tu marca. ¡Muchas gracias, SmallClick!"]
+    }
+  ],
+
+  // 11) Segundos antes de que aparezca el popup de cotización (0 = nunca automático)
   quotePopupDelay: 25
 };
