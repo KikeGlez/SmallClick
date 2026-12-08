@@ -47,7 +47,7 @@ window.SC_CONFIG = {
   portfolio: [
     {
       name: "Tacos El Vitor",
-      featured: true,                       // tarjeta grande (solo una)
+      featured: true,                       // tarjeta grande a todo lo ancho (puedes tener varias; se alternan izquierda/derecha)
       type_en: "Taco catering · Hayward, CA",
       type_es: "Taquizas · Hayward, CA",
       plan: "",                              // opcional: "Landing" o "Site"
@@ -61,6 +61,20 @@ window.SC_CONFIG = {
       quote_en: "They really listened to what I wanted and turned my vision into an awesome website.",
       quote_es: "De verdad escucharon lo que yo quería y convirtieron mi visión en una página increíble.",
       quote_by: "" // opcional: quién lo dijo, ej. "Víctor, owner"
+    },
+    {
+      name: "Rijcell",
+      featured: true,
+      type_en: "Phone store and repair · Tlaquepaque, Jalisco",
+      type_es: "Venta y reparación de celulares · Tlaquepaque, Jalisco",
+      plan: "",
+      image: "portfolio/rijcell.jpg",
+      phone: "portfolio/rijcell-phone.jpg",
+      url: "https://rijcell.com.mx/",
+      built_en: ["Showcase for new phones, refurbished phones and accessories", "Free repair quote that opens WhatsApp with the message ready", "Product catalog with search", "2 stores with hours, maps and dark mode"],
+      built_es: ["Vitrina de celulares nuevos, seminuevos y accesorios", "Cotizador de reparaciones que abre WhatsApp con el mensaje listo", "Catálogo de productos con buscador", "2 tiendas con horarios, mapas y modo oscuro"],
+      result_en: "", result_es: "",
+      quote_en: "", quote_es: "", quote_by: ""
     },
     {
       name: "Enzymatic Games",
