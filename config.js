@@ -74,7 +74,28 @@ window.SC_CONFIG = {
       built_en: ["Showcase for new phones, refurbished phones and accessories", "Free repair quote that opens WhatsApp with the message ready", "Product catalog with search", "2 stores with hours, maps and dark mode"],
       built_es: ["Vitrina de celulares nuevos, seminuevos y accesorios", "Cotizador de reparaciones que abre WhatsApp con el mensaje listo", "Catálogo de productos con buscador", "2 tiendas con horarios, mapas y modo oscuro"],
       result_en: "", result_es: "",
-      quote_en: "", quote_es: "", quote_by: ""
+      quote_en: "", quote_es: "", quote_by: "",
+
+      // Caso de branding (opcional). Aparece debajo de la tarjeta como "Antes → Después".
+      // Para otro cliente: copia este bloque "brand" y cambia imágenes, textos y colores.
+      brand: {
+        before: "portfolio/rijcell-logo-antes.jpg",      // logo anterior
+        after: "portfolio/rijcell-logo-animado.webp",    // logo nuevo (puede ser animado .webp o .gif)
+        afterBg: "#000000",                              // fondo detrás del logo nuevo
+        title_en: "A brand rebuilt from the ground up.",
+        title_es: "Una marca nueva, de principio a fin.",
+        text_en: "We redesigned their logo, chose their colors and gave the brand a personality. Then we took it everywhere: their website, their social media and the screens in their store.",
+        text_es: "Rediseñamos su logo, elegimos sus colores y le dimos personalidad a la marca. Después la llevamos a todos lados: su página web, sus redes y las pantallas de su local.",
+        includes_en: ["Branding and brand personality", "New logo and animated logo", "Color palette", "Website", "Domain for 1 year", "Social media logos", "3D animations for the store", "Marketing"],
+        includes_es: ["Branding y personalidad de marca", "Logo nuevo y logo animado", "Paleta de colores", "Página web", "Dominio por 1 año", "Logos para redes sociales", "Animaciones 3D para su local", "Marketing"],
+        colors: [
+          { hex: "#E3000F", name_en: "Rijcell red", name_es: "Rojo Rijcell" },
+          { hex: "#000000", name_en: "Black", name_es: "Negro" },
+          { hex: "#1D1D1F", name_en: "Ink", name_es: "Tinta" },
+          { hex: "#F5F5F7", name_en: "Light gray", name_es: "Gris claro" },
+          { hex: "#FFC400", name_en: "Yellow", name_es: "Amarillo" }
+        ]
+      }
     },
     {
       name: "Enzymatic Games",
