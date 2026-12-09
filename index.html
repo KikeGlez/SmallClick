@@ -161,9 +161,31 @@ footer .logo{height:26px}
   gap:clamp(28px,4vw,44px);align-items:start;
   padding:30px 10px 10px 0;
 }
-/* Con 3 reseñas o más: fila horizontal que se desliza */
-.rv-grid.row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:24px}
-.rv-grid.row .rv{flex:0 0 min(440px,86%);scroll-snap-align:start}
+/* Con 3 reseñas o más: carrusel que rota solo (2 a la vez en computadora, 1 en celular) */
+.rv-grid.row{
+  display:flex;position:relative;gap:clamp(28px,3.5vw,40px);
+  overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  padding:34px 18px 30px 8px;scrollbar-width:none;
+}
+.rv-grid.row::-webkit-scrollbar{display:none}
+.rv-grid.row .rv{flex:0 0 calc(50% - 20px);scroll-snap-align:start}
+
+/* Controles del carrusel: flechas y puntitos (el actual se llena como barra de progreso) */
+.rv-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.rv-arrow{
+  width:48px;height:48px;border-radius:50%;cursor:pointer;
+  border:2px solid light-dark(#15171C,#000);background:var(--raised);color:var(--ink);
+  box-shadow:var(--pop);display:grid;place-items:center;transition:transform .15s;
+}
+.rv-arrow:hover{transform:translateY(-2px)}
+.rv-arrow:active{transform:translate(2px,2px);box-shadow:none}
+.rv-dots{display:flex;gap:4px}
+.rv-dots button{width:30px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.rv-dots button::before{content:"";width:12px;height:12px;border-radius:999px;border:2px solid var(--ink);transition:width .3s;
+  background:linear-gradient(var(--click),var(--click)) left/var(--p,0%) 100% no-repeat}
+.rv-dots button[aria-current="true"]{width:48px}
+.rv-dots button[aria-current="true"]::before{width:40px}
+.rv-arrow:focus-visible,.rv-dots button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 /* Tarjeta (ligeramente inclinada, se endereza al pasar el mouse) */
 .rv{
@@ -232,6 +254,8 @@ footer .logo{height:26px}
 /* Celular: una columna e inclinación más suave */
 @media(max-width:760px){
   .rv-grid{grid-template-columns:minmax(0,1fr)}
+  .rv-grid.row{gap:20px}
+  .rv-grid.row .rv{flex-basis:80%} /* se asoma la siguiente para invitar a deslizar */
   .rv{transform:rotate(-.6deg)}
   .rv:nth-child(2n){transform:rotate(.6deg)}
 }
@@ -343,6 +367,33 @@ footer .logo{height:26px}
 .price .cc{font:700 15px var(--sans);color:var(--muted);letter-spacing:0;margin-left:6px}
 .save{font-size:14px;font-weight:700;color:var(--click-strong)}
 .after{font-size:14px;color:var(--muted);margin-top:-10px}.after b{color:var(--ink)}
+
+/* ---------- Promo Care: interruptor "Agrega Care y ahorra X%" en Landing y Site ---------- */
+.care-promo{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 24px;padding:14px 18px;
+  border-radius:14px;border:2px solid light-dark(#15171C,#000);background:var(--sunny-soft);box-shadow:var(--pop);font-size:16px;
+}
+.care-promo b{font:800 15px/1 var(--sans);padding:7px 11px;border-radius:999px;background:var(--ink);color:var(--paper)}
+.bundle{
+  position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;
+  border-radius:12px;border:1.5px dashed var(--line);background:var(--paper);transition:background .2s,border-color .2s;
+}
+.bundle:has(input:checked){border:2px solid light-dark(#15171C,#000);background:var(--sunny-soft)}
+.bundle input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.bundle .tg{flex:none;position:relative;width:46px;height:28px;border-radius:999px;border:2px solid light-dark(#15171C,#000);background:var(--line);transition:background .2s}
+.bundle .tg::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;border:1.5px solid #15171C;transition:transform .2s}
+.bundle input:checked + .tg{background:var(--click)}
+.bundle input:checked + .tg::after{transform:translateX(18px)}
+.bundle input:focus-visible + .tg{outline:2px solid var(--ink);outline-offset:3px}
+.bundle b{display:block;font-size:15px;line-height:1.3}
+.bundle small{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+/* Precio anterior tachado y ahorro, cuando el interruptor está encendido */
+.was{font-size:14px;color:var(--muted);margin-bottom:-12px}
+.was s{font-weight:700}
+.was b{margin-left:6px;color:var(--click-strong)}
+.price.bump{animation:bump .35s ease}
+@keyframes bump{40%{transform:scale(1.06)}}
+.plan .care-note{font-size:14px;font-weight:700;color:var(--click-strong);margin-top:-8px}
 .spots{display:block;font-size:14px;color:var(--click-strong);margin-top:2px}
 .deadline{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--sunny-soft);border:1.5px dashed light-dark(#C9A23A,#8A7330);border-radius:16px;padding:16px 20px;font-weight:700}
 .deadline .clock{font-family:var(--display);font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -405,7 +456,7 @@ dialog.quote::backdrop{background:rgba(21,23,28,.55)}
     <a class="btn primary" href="#pricing"><span class="en">Get my website</span><span class="es">Quiero mi página</span></a>
     <a class="btn" href="#work"><span class="en">See our work</span><span class="es">Ver trabajos</span></a>
    </div>
-   <p class="note"><b><span class="en">From</span><span class="es">Desde</span> <span data-amt="landing">$299</span> <span data-cc>USD</span>.</b><span class="en">One price. No surprises. English or Spanish.</span><span class="es">Un precio. Sin sorpresas. En inglés o en español.</span></p>
+   <p class="note"><b><span class="en">From</span><span class="es">Desde</span> <span data-amt="landing">$499</span> <span data-cc>USD</span>.</b><span class="en">One price. No surprises. English or Spanish.</span><span class="es">Un precio. Sin sorpresas. En inglés o en español.</span></p>
    <!-- Estrellas y calificación (se llenan desde config.js → reviews) -->
    <a class="proof" href="#reviews" id="heroProof" hidden></a>
   </div>
@@ -455,6 +506,12 @@ dialog.quote::backdrop{background:rgba(21,23,28,.55)}
    <div class="rv-score" id="rvScore"></div>
   </div>
   <div class="rv-grid" id="rvGrid"></div>
+  <!-- Controles del carrusel (solo aparecen con 3 reseñas o más) -->
+  <div class="rv-nav" id="rvNav" hidden>
+   <button class="rv-arrow" type="button" data-dir="-1"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+   <div class="rv-dots" id="rvDots"></div>
+   <button class="rv-arrow" type="button" data-dir="1"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
  </div>
 </section>
 <section class="band steps-band" id="how">
@@ -485,11 +542,16 @@ dialog.quote::backdrop{background:rgba(21,23,28,.55)}
    </div>
    <p class="lead"><span class="en">Pay once for your website. Add Care if you want us to keep it running.</span><span class="es">Pagas una sola vez por tu página. Agrega Care si quieres que nosotros la mantengamos.</span></p>
   </div>
+  <!-- Aviso de la promo Care (el texto lo pone el script con el % de config.js → careBundle) -->
+  <p class="care-promo" id="carePromo" hidden></p>
   <div class="plans">
    <div class="plan">
     <h3>SmallClick Landing</h3>
-    <div class="price"><span data-amt="landing">$299</span><span class="cc" data-cc>USD</span> <small><span class="en">one time</span><span class="es">pago único</span></small></div>
-    <p class="save"><span class="en">With your coupon:</span><span class="es">Con tu cupón:</span> <span data-amt8="landing">$275.08 USD</span></p>
+    <p class="was" data-was="landing" hidden></p>
+    <div class="price" data-price="landing"><span data-amt="landing">$499</span><span class="cc" data-cc>USD</span> <small><span class="en">one time</span><span class="es">pago único</span></small></div>
+    <!-- Interruptor de la promo Care -->
+    <label class="bundle" data-bundle-box="landing" hidden><input type="checkbox" data-bundle="landing"><span class="tg" aria-hidden="true"></span><span data-bundle-txt="landing"></span></label>
+    <p class="save" data-save="landing"><span class="en">With your coupon:</span><span class="es">Con tu cupón:</span> <span data-amt8="landing">$459.08 USD</span></p>
     <p class="after" data-after="landing" hidden></p>
     <p class="when"><span class="en">Perfect to start getting customers online. Ready in about 7 days.</span><span class="es">Ideal para empezar a conseguir clientes en internet. Lista en unos 7 días.</span></p>
     <ul>
@@ -505,8 +567,11 @@ dialog.quote::backdrop{background:rgba(21,23,28,.55)}
    <div class="plan hot">
     <span class="tag"><span class="en">Most complete</span><span class="es">La más completa</span></span>
     <h3>SmallClick Site</h3>
-    <div class="price"><span data-amt="site">$499</span><span class="cc" data-cc>USD</span> <small><span class="en">one time</span><span class="es">pago único</span></small></div>
-    <p class="save"><span class="en">With your coupon:</span><span class="es">Con tu cupón:</span> <span data-amt8="site">$459.08 USD</span></p>
+    <p class="was" data-was="site" hidden></p>
+    <div class="price" data-price="site"><span data-amt="site">$980</span><span class="cc" data-cc>USD</span> <small><span class="en">one time</span><span class="es">pago único</span></small></div>
+    <!-- Interruptor de la promo Care -->
+    <label class="bundle" data-bundle-box="site" hidden><input type="checkbox" data-bundle="site"><span class="tg" aria-hidden="true"></span><span data-bundle-txt="site"></span></label>
+    <p class="save" data-save="site"><span class="en">With your coupon:</span><span class="es">Con tu cupón:</span> <span data-amt8="site">$901.60 USD</span></p>
     <p class="after" data-after="site" hidden></p>
     <p class="when"><span class="en">A full website for a growing business. Ready in about 14 days.</span><span class="es">Un sitio completo para un negocio que crece. Listo en unos 14 días.</span></p>
     <ul>
@@ -521,8 +586,9 @@ dialog.quote::backdrop{background:rgba(21,23,28,.55)}
    </div>
    <div class="plan">
     <h3>SmallClick Care</h3>
-    <div class="price"><span data-amt="care">$22</span><span class="cc" data-cc>USD</span> <small><span class="en">/ month</span><span class="es">/ mes</span></small></div>
+    <div class="price"><span data-amt="care">$50</span><span class="cc" data-cc>USD</span> <small><span class="en">/ month</span><span class="es">/ mes</span></small></div>
     <p class="after" data-after="care" hidden></p>
+    <p class="care-note" data-care-note hidden></p>
     <p class="when"><span class="en">We keep your site fast, safe and up to date. Cancel anytime.</span><span class="es">Mantenemos tu página rápida, segura y al día. Cancela cuando quieras.</span></p>
     <ul>
      <li><span class="en">Hosting and security certificate (SSL)</span><span class="es">Hosting y certificado de seguridad (SSL)</span></li>
@@ -557,10 +623,11 @@ dialog.quote::backdrop{background:rgba(21,23,28,.55)}
     </div>
     <label for="f-plan"><span class="en">I'm interested in</span><span class="es">Me interesa</span>
      <select id="f-plan" name="package">
-      <option value="landing" data-p="landing">SmallClick Landing — $299 USD</option>
-      <option value="site" data-p="site">SmallClick Site — $499 USD</option>
+      <option value="landing" data-p="landing">SmallClick Landing — $499 USD</option>
+      <option value="site" data-p="site">SmallClick Site — $980 USD</option>
       <option value="unsure" data-en="Not sure yet" data-es="Aún no sé">Not sure yet</option>
      </select></label>
+    <label class="check" for="f-care" id="careCheck" hidden><input id="f-care" name="care" type="checkbox" value="yes"><span data-care-check></span></label>
     <label class="check" for="f-sms"><input id="f-sms" name="smsConsent" type="checkbox" value="yes"><span><span class="en">Yes, SmallClick may text me about my request. Message and data rates may apply. Reply STOP to opt out.</span><span class="es">Sí, SmallClick puede enviarme mensajes de texto sobre mi solicitud. Pueden aplicar cargos de tu operador. Responde STOP para darte de baja.</span></span></label>
     <label class="check" for="f-mkt"><input id="f-mkt" name="marketing" type="checkbox" value="yes"><span><span class="en">Also send me tips and offers by email (optional).</span><span class="es">También envíame consejos y promociones por correo (opcional).</span></span></label>
     <p class="check" style="display:block"><span class="en">We'll email your coupon and follow up about your request. We never sell your data. Read our <a href="privacy.html">Privacy Policy</a>.</span><span class="es">Te enviaremos tu cupón y te contactaremos sobre tu solicitud. Nunca vendemos tus datos. Lee nuestro <a href="privacy.html">Aviso de Privacidad</a>.</span></p>
@@ -642,7 +709,7 @@ dialog.quote::backdrop{background:rgba(21,23,28,.55)}
 </dialog>
 
 <!-- Cada vez que edites config.js, sube el número (?v=3, ?v=4…) para que los navegadores bajen la versión nueva -->
-<script src="config.js?v=3"></script>
+<script src="config.js?v=5"></script>
 <script>
 {
 const CONFIG = window.SC_CONFIG || {
@@ -655,14 +722,16 @@ const CONFIG = window.SC_CONFIG || {
   },
 
   prices: {
-    USD: { landing: 299, site: 499, care: 22 },
+    USD: { landing: 499, site: 980, care: 50 },
     MXN: { landing: 5490, site: 9290, care: 399 }
   },
+
+  careBundle: { percent: 15, withCoupon: false },
 
   launch: {
     ends: "2026-12-31T23:59:00-06:00",
     afterPrices: {
-      USD: { landing: 330, site: 699, care: 28 },
+      USD: { landing: 499, site: 980, care: 50 },
       MXN: { landing: 5990, site: 12990, care: 499 }
     }
   },
@@ -717,13 +786,26 @@ const L = () => root.dataset.lang;
 
 /* ---------- launch pricing (real deadline) ---------- */
 const end = CONFIG.launch && CONFIG.launch.ends ? new Date(CONFIG.launch.ends) : null;
-const launchOn = () => !!(end && !isNaN(end) && Date.now() < end);
+const launchTime = () => !!(end && !isNaN(end) && Date.now() < end);
+// Solo hay "precio de lanzamiento" si de verdad algún precio sube después (en esa moneda).
+// Si afterPrices es igual a prices, no se muestra contador ni aviso: así la urgencia siempre es real.
+const rises = (c) => {
+  const a = CONFIG.launch && CONFIG.launch.afterPrices && CONFIG.launch.afterPrices[c], now = CONFIG.prices[c];
+  return !!(a && now) && ['landing', 'site', 'care'].some((k) => a[k] > now[k]);
+};
+const launchOn = (c = cur) => launchTime() && rises(c);
 // after the deadline the higher prices switch on by themselves, so the countdown is always true
-const priceTable = () => (end && !isNaN(end) && !launchOn() && CONFIG.launch.afterPrices) ? CONFIG.launch.afterPrices : CONFIG.prices;
+const priceTable = () => (end && !isNaN(end) && !launchTime() && CONFIG.launch.afterPrices) ? CONFIG.launch.afterPrices : CONFIG.prices;
 const afterDay = () => new Date(end.getTime() + 60000);
 const fmtDate = (d, l) => d.toLocaleDateString(l === 'es' ? 'es-MX' : 'en-US', { month: 'long', day: 'numeric' });
 
 /* ---------- currency ---------- */
+/* Promo Care: si agregan Care, Landing o Site bajan careBundle.percent % (ver config.js) */
+const CB = CONFIG.careBundle || {};
+const cbPct = () => Number(CB.percent) || 0;              // 0 = promo apagada
+const bundle = { landing: false, site: false };           // interruptores encendidos
+const withCare = (n) => Math.round(n * (1 - cbPct() / 100)); // precio con la promo, redondeado
+
 let cur = store.get('sc-cur') || (/-mx$/i.test(navigator.language || '') ? 'MXN' : 'USD');
 const money = (n, c) => '$' + n.toLocaleString(c === 'MXN' ? 'es-MX' : 'en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 const setCur = (c) => {
@@ -737,13 +819,51 @@ const setCur = (c) => {
                              : `Launch price · <b>${esc(money(after[k], c))}${per}</b> from ${esc(fmtDate(afterDay(), 'en'))}`;
     e.hidden = false;
   });
-  $$('[data-amt]').forEach((e) => e.textContent = money(p[e.dataset.amt], c));
-  $$('[data-amt8]').forEach((e) => e.textContent = money(Math.round(p[e.dataset.amt8] * off * 100) / 100, c) + ' ' + c);
+  // Precio que se ve en cada tarjeta (con la promo Care si el interruptor está encendido)
+  const shown = (k) => (bundle[k] && cbPct() ? withCare(p[k]) : p[k]);
+  $$('[data-amt]').forEach((e) => e.textContent = money(shown(e.dataset.amt), c));
+  $$('[data-amt8]').forEach((e) => e.textContent = money(Math.round(shown(e.dataset.amt8) * off * 100) / 100, c) + ' ' + c);
+  renderCarePromo(p, c, l);
   $$('[data-cc]').forEach((e) => e.textContent = c);
   $$('option[data-p]').forEach((o) => o.textContent = 'SmallClick ' + (o.dataset.p === 'site' ? 'Site' : 'Landing') + ' — ' + money(p[o.dataset.p], c) + ' ' + c);
   $$('.cur button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cur === c)));
 };
-$$('.cur button').forEach((b) => b.addEventListener('click', () => setCur(b.dataset.cur)));
+$$('.cur button').forEach((b) => b.addEventListener('click', () => { setCur(b.dataset.cur); tick(); }));
+
+// Textos de la promo Care: aviso arriba de los precios, interruptores, nota en Care y casilla del formulario
+function renderCarePromo(p, c, l) {
+  const pct = cbPct(), on = pct > 0, es = l === 'es', care = `${money(p.care, c)} ${c}${es ? '/mes' : '/mo'}`;
+  $('#carePromo').hidden = !on;
+  $('#careCheck').hidden = !on;
+  $$('[data-bundle-box]').forEach((b) => { b.hidden = !on; });
+  $$('[data-care-note]').forEach((e) => { e.hidden = !on; e.textContent = es ? `Ahorra ${pct}% en Landing o Site al agregarlo.` : `Save ${pct}% on Landing or Site when you add it.`; });
+  if (!on) return;
+  $('#carePromo').innerHTML = es
+    ? `<b>Promo</b><span>Agrega <strong>Care</strong> a tu página y te descontamos <strong>${pct}%</strong> del pago único.</span>`
+    : `<b>Promo</b><span>Add <strong>Care</strong> to your website and get <strong>${pct}% off</strong> the one-time price.</span>`;
+  $('[data-care-check]').textContent = es
+    ? `Quiero agregar Care (${care}) y obtener ${pct}% de descuento en mi página.`
+    : `Add Care (${care}) and get ${pct}% off my website.`;
+  ['landing', 'site'].forEach((k) => {
+    const save = p[k] - withCare(p[k]), was = $(`[data-was="${k}"]`), sv = $(`[data-save="${k}"]`);
+    $(`[data-bundle-txt="${k}"]`).innerHTML = es
+      ? `<b>Agrega Care y ahorra ${pct}%</b><small>+ ${esc(care)}</small>`
+      : `<b>Add Care and save ${pct}%</b><small>+ ${esc(care)}</small>`;
+    was.hidden = !bundle[k];
+    was.innerHTML = `<s>${esc(money(p[k], c))}</s><b>${es ? 'Ahorras' : 'You save'} ${esc(money(save, c))}</b>`;
+    // ¿Se acumula con el cupón? (config.js → careBundle.withCoupon)
+    if (bundle[k] && !CB.withCoupon) sv.textContent = es ? 'Promo Care aplicada · no se acumula con el cupón' : 'Care promo applied · not combinable with the coupon';
+    else sv.innerHTML = `<span>${es ? 'Con tu cupón:' : 'With your coupon:'}</span> <span data-amt8="${k}">${esc(money(Math.round((bundle[k] ? withCare(p[k]) : p[k]) * (1 - CONFIG.couponPercent / 100) * 100) / 100, c))} ${c}</span>`;
+  });
+}
+// Interruptores: cambian el precio con una pequeña animación y marcan la casilla del formulario
+$$('[data-bundle]').forEach((t) => t.addEventListener('change', () => {
+  const k = t.dataset.bundle;
+  bundle[k] = t.checked;
+  setCur(cur);
+  const pr = $(`[data-price="${k}"]`);
+  if (!reduce) { pr.classList.remove('bump'); void pr.offsetWidth; pr.classList.add('bump'); }
+}));
 
 /* ---------- language ---------- */
 const BIZ = [
@@ -893,6 +1013,9 @@ const RV_TXT = {
   more:      { en: 'Read full review', es: 'Leer reseña completa' },
   less:      { en: 'Show less', es: 'Ver menos' },
   site:      { en: 'See their site', es: 'Ver su sitio' },
+  prev:      { en: 'Previous reviews', es: 'Reseñas anteriores' },
+  next:      { en: 'Next reviews', es: 'Siguientes reseñas' },
+  dot:       { en: 'Go to review', es: 'Ir a la reseña' },
   translated: { en: { es: 'Translated from Spanish' }, es: { en: 'Traducido del inglés' } }
 };
 
@@ -943,18 +1066,112 @@ function renderReviews() {
   grid.classList.toggle('row', list.length > 2);
   grid.innerHTML = list.map((r, i) => reviewCard(r, i, l)).join('');
   $('#reviews').hidden = false;
+  setupCarousel(list.length > 2);
 
   // Animación: cada tarjeta aparece cuando llega a la pantalla
   if (!('IntersectionObserver' in window)) { $$('.rv.pre').forEach((c) => c.classList.remove('pre')); return; }
   if (rvObserver) rvObserver.disconnect();
+  // En cuadrícula cada tarjeta aparece al llegar a la pantalla; en carrusel aparecen todas juntas
+  // (si no, las que están a un lado se quedarían invisibles hasta deslizarlas).
+  const reveal = (card) => {
+    const i = +card.dataset.i;
+    setTimeout(() => card.classList.remove('pre'), Math.min(i, 3) * 160); // una tras otra
+    rvSeen.add(i);
+  };
   rvObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
     if (!entry.isIntersecting) return;
-    const card = entry.target, i = +card.dataset.i;
-    setTimeout(() => card.classList.remove('pre'), (i % 2) * 180); // la segunda tarjeta entra un poco después
-    rvSeen.add(i);
-    rvObserver.unobserve(card);
+    if (entry.target === grid) $$('.rv.pre').forEach(reveal); else reveal(entry.target);
+    rvObserver.unobserve(entry.target);
   }), { threshold: 0.2 });
-  $$('.rv.pre').forEach((card) => rvObserver.observe(card));
+  if (grid.classList.contains('row')) rvObserver.observe(grid);
+  else $$('.rv.pre').forEach((card) => rvObserver.observe(card));
+}
+
+/* ---------- carrusel de reseñas ----------
+   Rota solo cada RV_DELAY ms. Se pausa si la persona pasa el mouse, toca o enfoca
+   la sección, abre una reseña completa, cambia de pestaña o la sección no está en pantalla.
+   Con "reducir movimiento" activado no rota solo (las flechas y puntitos sí funcionan). */
+const RV_DELAY = 7000;
+const rv = { on: false, pos: [], cur: 0, elapsed: 0, hover: false, focus: false, seen: false, timer: null };
+
+// Posiciones donde se puede detener el carrusel (en computadora se ven 2, así que hay menos "páginas")
+function rvPositions() {
+  const grid = $('#rvGrid'), pad = parseFloat(getComputedStyle(grid).paddingLeft) || 0;
+  const max = grid.scrollWidth - grid.clientWidth;
+  return [...new Set([...grid.children].map((c) => Math.round(Math.min(c.offsetLeft - pad, max))))].sort((a, b) => a - b);
+}
+function rvDrawDots() {
+  const l = L();
+  rv.pos = rvPositions();
+  $('#rvDots').innerHTML = rv.pos.map((_, i) =>
+    `<button type="button" data-go="${i}" aria-label="${RV_TXT.dot[l]} ${i + 1}"${i === rv.cur ? ' aria-current="true"' : ''}></button>`).join('');
+  $$('#rvNav .rv-arrow').forEach((b) => b.setAttribute('aria-label', +b.dataset.dir < 0 ? RV_TXT.prev[l] : RV_TXT.next[l]));
+}
+function rvMark(i) {
+  rv.cur = i; rv.elapsed = 0;
+  $$('#rvDots button').forEach((d, k) => {
+    if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    d.style.setProperty('--p', '0%');
+  });
+}
+function rvGo(i) {
+  if (!rv.pos.length) return;
+  i = (i + rv.pos.length) % rv.pos.length; // al llegar al final regresa a la primera
+  $('#rvGrid').scrollTo({ left: rv.pos[i], behavior: reduce ? 'auto' : 'smooth' });
+  rvMark(i);
+}
+function setupCarousel(on) {
+  rv.on = on;
+  $('#rvNav').hidden = !on;
+  if (!on) return;
+  rv.cur = 0; rv.elapsed = 0;
+  rvDrawDots();
+  if (rv.timer) return; // los eventos y el reloj se instalan una sola vez
+
+  const grid = $('#rvGrid'), sec = $('#reviews');
+  // Reloj: suma tiempo solo cuando nada lo pausa, y llena el puntito actual
+  rv.timer = setInterval(() => {
+    const open = !!grid.querySelector('.rv-more[aria-expanded="true"]');
+    if (!rv.on || reduce || document.hidden || rv.hover || rv.focus || open || !rv.seen) return;
+    rv.elapsed += 100;
+    const dot = $$('#rvDots button')[rv.cur];
+    if (dot) dot.style.setProperty('--p', Math.min(100, rv.elapsed / RV_DELAY * 100) + '%');
+    if (rv.elapsed >= RV_DELAY) rvGo(rv.cur + 1);
+  }, 100);
+
+  // Pausas: solo con el mouse encima de las tarjetas (no en celular, donde el toque no "sale"),
+  // y solo con foco de teclado (un clic en las flechas no debe dejarlo pausado).
+  grid.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') rv.hover = true; });
+  grid.addEventListener('pointerleave', () => { rv.hover = false; });
+  sec.addEventListener('focusin', (e) => { rv.focus = e.target.matches(':focus-visible') && !e.target.closest('.rv-nav'); });
+  sec.addEventListener('focusout', (e) => { if (!sec.contains(e.relatedTarget)) rv.focus = false; });
+  grid.addEventListener('pointerdown', () => { rv.elapsed = 0; }); // si lo tocan, el conteo vuelve a empezar
+  new IntersectionObserver((es) => { rv.seen = es[0].isIntersecting; }, { threshold: 0.25 }).observe(grid);
+
+  // Flechas y puntitos
+  $('#rvNav').addEventListener('click', (e) => {
+    const arrow = e.target.closest('.rv-arrow'), dot = e.target.closest('[data-go]');
+    if (arrow) rvGo(rv.cur + +arrow.dataset.dir);
+    if (dot) rvGo(+dot.dataset.go);
+  });
+  grid.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); rvGo(rv.cur + (e.key === 'ArrowRight' ? 1 : -1)); }
+  });
+
+  // Si la persona desliza con el dedo, el puntito sigue a la tarjeta que quedó
+  let settle;
+  grid.addEventListener('scroll', () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      if (!rv.on || !rv.pos.length) return;
+      const x = grid.scrollLeft;
+      const near = rv.pos.reduce((best, p, k) => Math.abs(p - x) < Math.abs(rv.pos[best] - x) ? k : best, 0);
+      if (near !== rv.cur) rvMark(near);
+    }, 120);
+  });
+  // Al cambiar el tamaño de la pantalla cambia cuántas se ven a la vez
+  let rs;
+  addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { if (rv.on) { rvDrawDots(); rvGo(Math.min(rv.cur, rv.pos.length - 1)); } }, 200); });
 }
 
 // Botón "Leer reseña completa" / "Ver menos"
@@ -973,6 +1190,7 @@ function tick() {
   if (!end || isNaN(end)) return;
   const ms = end - Date.now();
   if (ms <= 0) { $('#promo').hidden = true; $('#deadline').hidden = true; if (wasOn) { wasOn = false; setCur(cur); } return; }
+  if (!rises(cur)) { $('#promo').hidden = true; $('#deadline').hidden = true; return; } // en esta moneda no suben: sin contador
   const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
   const t = `${d}d ${h}h ${m}m ${String(s).padStart(2, '0')}s`;
   $$('[data-clock]').forEach((c) => c.textContent = t);
@@ -1011,7 +1229,7 @@ form.addEventListener('submit', async (e) => {
   try {
     const r = await sendLead({ name: f.name.value.trim(), email: f.email.value.trim().toLowerCase(), phone: f.phone.value.trim(),
       business: f.business.value.trim(), package: f.package.value, smsConsent: f.smsConsent.checked ? 'yes' : 'no',
-      marketing: f.marketing.checked ? 'yes' : 'no', source: 'coupon-form' });
+      marketing: f.marketing.checked ? 'yes' : 'no', care: f.care.checked ? 'yes' : 'no', source: 'coupon-form' });
     if (r === 'demo') $('#demoNote').hidden = false;
     $('.deal').classList.add('sent'); $('#done').classList.add('on');
   } catch (x) { btn.disabled = false; err.textContent = T.fail[l]; }
@@ -1019,9 +1237,12 @@ form.addEventListener('submit', async (e) => {
 
 /* ---------- buy buttons ---------- */
 $$('[data-buy]').forEach((b) => b.addEventListener('click', () => {
-  const k = b.dataset.buy, link = (CONFIG.stripe[cur] || {})[k];
+  const k = b.dataset.buy, withC = k === 'care' || !!bundle[k];
+  // Con la promo Care encendida se usa el enlace "landingCare" / "siteCare" de config.js
+  const links = CONFIG.stripe[cur] || {}, link = bundle[k] ? links[k + 'Care'] : links[k];
   if (link) { location.href = link; return; }
   if (k !== 'care') plan.value = k;
+  if (cbPct()) $('#f-care').checked = withC;
   $('#deal').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   setTimeout(() => $('#f-name').focus({ preventScroll: true }), 500);
 }));

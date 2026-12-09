@@ -10,23 +10,31 @@ window.SC_CONFIG = {
   leadEndpoint: "",
 
   // 2) Enlaces de pago de Stripe (https://buy.stripe.com/...). Vacío = el botón lleva al formulario.
+  //    landingCare / siteCare = enlace del paquete YA con el descuento de la promo Care (sección 3b).
   stripe: {
-    USD: { landing: "", site: "", care: "" },
-    MXN: { landing: "", site: "", care: "" }
+    USD: { landing: "", site: "", care: "", landingCare: "", siteCare: "" },
+    MXN: { landing: "", site: "", care: "", landingCare: "", siteCare: "" }
   },
 
-  // 3) Precios de lanzamiento (los que se cobran HOY)
+  // 3) Precios que se cobran HOY (care = mensual)
   prices: {
-    USD: { landing: 299, site: 499, care: 22 },
+    USD: { landing: 499, site: 980, care: 50 },
     MXN: { landing: 5490, site: 9290, care: 399 }
   },
 
+  // 3b) Promo Care: si el cliente agrega Care, Landing o Site bajan este porcentaje.
+  //     percent: 0 = promo apagada (desaparece de la página).
+  //     withCoupon: false = no se acumula con el cupón de registro; true = sí se acumula.
+  careBundle: { percent: 15, withCoupon: false },
+
   // 4) Urgencia: fecha REAL en que terminan los precios de lanzamiento.
-  //    Al llegar esa fecha, la página cambia sola a "afterPrices" y el contador desaparece.
+  //    Al llegar esa fecha, la página cambia sola a "afterPrices".
+  //    El contador solo aparece si algún precio de afterPrices es MAYOR que el de hoy en esa moneda.
+  //    Si son iguales (como USD ahora), no se muestra contador, para no prometer una subida que no existe.
   launch: {
     ends: "2026-12-31T23:59:00-06:00",
     afterPrices: {
-      USD: { landing: 330, site: 699, care: 28 },
+      USD: { landing: 499, site: 980, care: 50 },
       MXN: { landing: 5990, site: 12990, care: 499 }
     }
   },
@@ -74,7 +82,9 @@ window.SC_CONFIG = {
       built_en: ["Showcase for new phones, refurbished phones and accessories", "Free repair quote that opens WhatsApp with the message ready", "Product catalog with search", "2 stores with hours, maps and dark mode"],
       built_es: ["Vitrina de celulares nuevos, seminuevos y accesorios", "Cotizador de reparaciones que abre WhatsApp con el mensaje listo", "Catálogo de productos con buscador", "2 tiendas con horarios, mapas y modo oscuro"],
       result_en: "", result_es: "",
-      quote_en: "", quote_es: "", quote_by: "",
+      quote_en: "You've given my company a new face.",
+      quote_es: "Le han dado una nueva cara a mi empresa.",
+      quote_by: "",
 
       // Caso de branding (opcional). Aparece debajo de la tarjeta como "Antes → Después".
       // Para otro cliente: copia este bloque "brand" y cambia imágenes, textos y colores.
@@ -145,6 +155,20 @@ window.SC_CONFIG = {
         "Mil gracias a Small Click por ser accesibles, profesionales, serviciales, pacientes y abiertos a todas mis ideas. De verdad escucharon lo que yo quería y convirtieron mi visión en una página increíble que ya está haciendo la diferencia en mi negocio.",
         "Si tienes un pequeño negocio y quieres crecer y tener presencia en internet, ¡te recomiendo muchísimo Small Click! No te vas a arrepentir."
       ]
+    },
+    {
+      business: "Rijcell",
+      name: "", role_en: "Owner", role_es: "Dueño",
+      about_en: "Phone store and repair · Tlaquepaque, Jalisco",
+      about_es: "Venta y reparación de celulares · Tlaquepaque, Jalisco",
+      photo: "",
+      stars: 5,
+      lang: "es",
+      url: "https://rijcell.com.mx/",
+      headline_en: "You've given my company a new face.",
+      headline_es: "Le han dado una nueva cara a mi empresa.",
+      text_en: ["For a while I'd known something was missing from my company; I didn't know what to do, or who could do it. Then SmallClick offered me their services and explained exactly what they would do. They went above and beyond and earned my trust. Thank you so much, SmallClick. You've given my company a new face that I'm sure will bring me more customers. 100% recommended."],
+      text_es: ["Tenía tiempo sabiendo que algo le faltaba a mi empresa; yo no sabía qué hacer y tampoco sabía quién podía hacerlo. Entonces SmallClick me ofreció sus servicios y me explicó exactamente qué haría, hizo cosas de más y me generó gran confianza. Muchas gracias, SmallClick, le han dado una nueva cara a mi empresa que seguro me va a generar más clientes. 100 % recomendado."]
     },
     {
       business: "Enzymatic Games",
