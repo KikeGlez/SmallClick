@@ -46,12 +46,54 @@ window.SC_CONFIG = {
   couponPercent: 8,
 
   // 7) WhatsApp con lada, solo dígitos (ej. "5215512345678"). Vacío = sin botón.
-  whatsapp: "",
+  //    Al llenarlo aparece: botón flotante verde, WhatsApp en el menú de celular y en el pie de página.
+  whatsapp: "523328043711",
 
-  // 8) Correo de contacto que se muestra en la página
-  email: "hello@smallclick.com",
+  // 7b) Redes sociales (enlace completo). Vacío = no se muestra ese ícono en el pie de página.
+  social: {
+    facebook: "https://www.facebook.com/profile.php?id=61597447765019",
+    instagram: "",   // ej. "https://www.instagram.com/smallclick"
+    tiktok: ""       // ej. "https://www.tiktok.com/@smallclick"
+  },
+
+  // 8) Correo de contacto que se muestra en la página. Vacío = no se muestra (queda solo WhatsApp).
+  email: "",
+
+  // 8b) Servicios: tarjetas de la sección "Todo lo que tu marca necesita".
+  //     icon: web, brand, motion, social, cube, megaphone (o déjalo vacío).
+  //     link: a dónde lleva el botón ("#pricing", "#work"…). Vacío = abre el formulario de cotización.
+  //     fromPrice: "landing" muestra "Desde $499" con el precio de la sección 3.
+  services: [
+    { icon: "web", fromPrice: "landing", link: "#pricing",
+      title_en: "Websites and landing pages", title_es: "Páginas web y landing pages",
+      text_en: "Ready in days, in English and Spanish, built so customers call you, book and buy.",
+      text_es: "Listas en días, en inglés y español, hechas para que te llamen, te reserven y te compren.",
+      cta_en: "See pricing", cta_es: "Ver precios" },
+    { icon: "brand", link: "#work",
+      title_en: "Branding and logo", title_es: "Branding y logo",
+      text_en: "Logo, colors and personality so people recognize your business at first sight.",
+      text_es: "Logo, colores y personalidad para que reconozcan tu negocio a la primera.",
+      cta_en: "See the Rijcell case", cta_es: "Ver el caso Rijcell" },
+    { icon: "motion",
+      title_en: "Animated logo", title_es: "Logo animado",
+      text_en: "Your logo in motion for your website, social media and screens.",
+      text_es: "Tu logo en movimiento para tu página, tus redes y tus pantallas." },
+    { icon: "social",
+      title_en: "Social media design", title_es: "Diseño para redes sociales",
+      text_en: "Profile logos, covers and posts for Facebook, Instagram and TikTok, all on brand.",
+      text_es: "Logos de perfil, portadas y publicaciones para Facebook, Instagram y TikTok con tu marca." },
+    { icon: "cube",
+      title_en: "3D animations", title_es: "Animaciones 3D",
+      text_en: "3D videos for the screens in your store and for your ads.",
+      text_es: "Videos 3D para las pantallas de tu local y para tus anuncios." },
+    { icon: "megaphone",
+      title_en: "Marketing", title_es: "Marketing",
+      text_en: "Google, social media and campaigns so more customers find you.",
+      text_es: "Google, redes y campañas para que más clientes te encuentren." }
+  ],
 
   // 9) Portafolio: agrega tus proyectos reales (la imagen súbela a la carpeta portfolio/)
+  //    logo: (opcional) logo del cliente para la franja "Ya confían en nosotros". Vacío = usa su captura de celular.
   portfolio: [
     {
       name: "Tacos El Vitor",
