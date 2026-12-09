@@ -213,8 +213,8 @@ footer .logo{height:26px}
 /* Con el menú abierto: la página no se desliza detrás y se ocultan los botones flotantes */
 html.menu-open{overflow:hidden}
 html.menu-open .sticky,html.menu-open .wa{display:none!important}
-@media(max-width:980px){.menu-btn{display:grid}}
-@media(min-width:981px){.menu{display:none!important}}
+@media(max-width:1100px){.menu-btn{display:grid}header nav{display:none}.lang{margin-left:auto}}
+@media(min-width:1101px){.menu{display:none!important}}
 @media(prefers-reduced-motion:reduce){.menu,.menu nav a,.menu-btn i::before,.menu-btn i::after{transition:none}}
 
 /* =====================================================================
@@ -575,6 +575,50 @@ footer.foot{display:block;max-width:none;margin:0;padding:clamp(40px,6vw,64px) m
   .trust li{flex:none}
 }
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.sticky,.svc,.trust a{transition:none}}
+
+/* =====================================================================
+   AJUSTES DE TAMAÑO DE PANTALLA (auditoría responsive)
+   ===================================================================== */
+html{overflow-x:clip}                                    /* red de seguridad: nada ensancha la página */
+h1,h2,h3,p,li,label{overflow-wrap:break-word}
+/* Botones: si el texto no cabe, baja de renglón dentro del botón (no se sale) */
+.btn{line-height:1.2;text-align:center;padding-block:8px;overflow-wrap:anywhere}
+/* Áreas de toque de al menos 44 px */
+.lang button{min-height:40px}
+.svc .svc-go{padding:14px 0;min-height:44px}
+.rv-more{min-height:44px}
+.rv-who a{padding:12px 0}
+.proof{min-height:44px}
+.pf-sw small{font-size:12px}
+/* Barra fija de abajo: botón de WhatsApp al lado */
+.sticky{gap:10px;align-items:center}
+.sticky .btn{flex:1}
+.sticky-wa{flex:none;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;border:2px solid #15171C;box-shadow:var(--pop)}
+.sticky-wa svg{width:28px;height:28px}
+
+@media(max-width:760px){
+  .wa{display:none!important}                            /* en celular, WhatsApp va en la barra de abajo y en el menú */
+  dialog.quote{width:calc(100vw - 20px);box-shadow:6px 6px 0 0 var(--click)}
+  .q-in h2{padding-right:48px}
+}
+@media(max-width:520px){
+  /* Encabezado: logo, idioma y menú caben en 320 px */
+  .bar{gap:10px;padding-block:10px}
+  .logo{height:26px}
+  .lang button{min-width:40px;padding:0 8px;font-size:12px}
+  .menu-btn{width:44px;height:44px}
+  /* Botones del inicio y del cierre a todo lo ancho, parejos */
+  .hero .ctas .btn,.final .ctas .btn{flex:1 1 100%}
+  /* Popup: ícono arriba y texto abajo, para que los nombres largos quepan */
+  .chips button{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:12px;min-height:84px;font-size:14.5px;line-height:1.25;hyphens:auto;overflow-wrap:anywhere}
+}
+@media(max-width:350px){
+  .logo{height:22px}
+  .lang button{min-width:36px;padding:0 6px}
+  .bar{gap:8px}
+  .chips{grid-template-columns:minmax(0,1fr)}
+  .chips button{flex-direction:row;align-items:center;min-height:52px}
+}
 </style>
 </head>
 <body>
@@ -890,7 +934,7 @@ footer.foot{display:block;max-width:none;margin:0;padding:clamp(40px,6vw,64px) m
   <a href="privacy.html" id="privacyLink"><span class="en">Privacy policy</span><span class="es">Aviso de privacidad</span></a>
  </div>
 </footer>
-<div class="sticky"><a class="btn primary" href="#deal"><span class="en">Get 8% off</span><span class="es">Obtén 8% de descuento</span></a></div>
+<div class="sticky"><a class="btn primary" href="#deal"><span class="en">Get 8% off</span><span class="es">Obtén 8% de descuento</span></a><a class="sticky-wa" id="stickyWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" hidden><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6z"/><path d="M21.8 18.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.8 6.5 6.5 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg></a></div>
 <a class="wa" id="wa" href="#" hidden aria-label="WhatsApp"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c0-.2-.3-.3-.6-.4z"/></svg></a>
 
 <dialog class="quote" id="quote" aria-labelledby="q-title">
@@ -918,7 +962,7 @@ footer.foot{display:block;max-width:none;margin:0;padding:clamp(40px,6vw,64px) m
 </dialog>
 
 <!-- Cada vez que edites config.js, sube el número (?v=3, ?v=4…) para que los navegadores bajen la versión nueva -->
-<script src="config.js?v=8"></script>
+<script src="config.js?v=9"></script>
 <script>
 {
 const CONFIG = window.SC_CONFIG || {
@@ -1513,6 +1557,7 @@ const setContact = (a, kind) => {
   else { a.hidden = !waNum; if (waNum) { a.textContent = waShow; a.addEventListener('click', () => { a.href = waLink(); }); a.href = waLink(); } }
 };
 setContact($('#mailLink'), 'mail'); setContact($('#finalWa'), 'wa');
+if (waNum) { const sw = $('#stickyWa'); sw.hidden = false; sw.href = waLink(); sw.addEventListener('click', () => { sw.href = waLink(); }); }
 $('#finalContact').hidden = !CONFIG.email && !waNum;
 
 /* ---------- menú de celular ---------- */
@@ -1548,7 +1593,7 @@ document.addEventListener('keydown', (e) => {
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 });
-addEventListener('resize', () => { if (innerWidth > 980) closeMenu(); else if (!menu.hidden) setHeaderH(); });
+addEventListener('resize', () => { if (innerWidth > 1100) closeMenu(); else if (!menu.hidden) setHeaderH(); });
 
 /* ---------- servicios ---------- */
 const SVC_ICONS = {
