@@ -619,6 +619,31 @@ h1,h2,h3,p,li,label{overflow-wrap:break-word}
   .chips{grid-template-columns:minmax(0,1fr)}
   .chips button{flex-direction:row;align-items:center;min-height:52px}
 }
+/* =====================================================================
+   AGENDA DIGITAL (sección del inicio)
+   ===================================================================== */
+.ag-band{background:var(--sunny-soft)}
+.ag{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
+.ag .lead{margin:18px 0 20px}
+.ag-new{display:inline-block;background:var(--ink);color:var(--paper);font:700 13px/1 var(--sans);padding:8px 12px;border-radius:999px;margin-bottom:16px}
+.ag-list{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+.ag-list li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px}
+.ag-list li::before{content:"";width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%23C2361A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.ag-price{font:800 20px/1.2 var(--display);margin:0 0 20px}
+.ag-price small{font:500 15px var(--sans);color:var(--muted)}
+.ag-phone{justify-self:center;width:min(300px,100%);background:#FBF0F2;color:#2C1A24;border:2px solid light-dark(#15171C,#000);border-radius:32px;padding:18px 16px 20px;box-shadow:10px 10px 0 0 var(--click);font-size:13px}
+.ag-top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.ag-top i{width:34px;height:34px;border-radius:10px;background:#B0306A;color:#fff;display:grid;place-items:center;font:700 12px var(--sans);font-style:normal}
+.ag-top b{font:800 16px var(--display)}
+.ag-h{font-weight:700;margin-bottom:10px}
+.ag-days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.ag-days span,.ag-times span{background:#fff;border-radius:10px;text-align:center;padding:7px 0;border:1.5px solid #EAD3DA}
+.ag-days b{display:block;font:800 17px var(--display)}
+.ag-times{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-weight:700}
+.ag-times .off{opacity:.35;text-decoration:line-through}
+.ag-days .on,.ag-times .on{background:#B0306A;border-color:#B0306A;color:#fff}
+.ag-cta{display:block;margin-top:14px;background:#B0306A;color:#fff;text-align:center;border-radius:12px;padding:12px;font-weight:700}
+@media (max-width:860px){.ag{grid-template-columns:minmax(0,1fr)}.ag-phone{width:min(280px,100%)}}
 </style>
 </head>
 <body>
@@ -635,6 +660,7 @@ h1,h2,h3,p,li,label{overflow-wrap:break-word}
   <nav aria-label="Main">
    <a href="#services"><span class="en">Services</span><span class="es">Servicios</span></a>
    <a href="#work"><span class="en">Work</span><span class="es">Trabajos</span></a>
+   <a href="#agenda"><span class="en">Booking</span><span class="es">Agenda</span></a>
    <a href="#reviews"><span class="en">Reviews</span><span class="es">Reseñas</span></a>
    <a href="#how"><span class="en">How it works</span><span class="es">Cómo funciona</span></a>
    <a href="#pricing"><span class="en">Pricing</span><span class="es">Precios</span></a>
@@ -727,6 +753,35 @@ h1,h2,h3,p,li,label{overflow-wrap:break-word}
     <div class="cap"><b><span class="en">Plumber lead page</span><span class="es">Página para plomero</span></b><span>Landing</span></div></article>
   </div>
   <p class="sample" id="sampleNote"><span class="en">Sample designs to show our style.</span><span class="es">Diseños de muestra para enseñar nuestro estilo.</span></p>
+ </div>
+</section>
+
+<!-- ===== AGENDA DIGITAL SMALLCLICK: producto de reservas en línea (precios desde config.js → agenda) ===== -->
+<section class="band ag-band" id="agenda">
+ <div class="wrap ag">
+  <div>
+   <p class="ag-new"><span class="en">New</span><span class="es">Nuevo</span></p>
+   <h2><span class="en">SmallClick Booking: your schedule, online 24/7.</span><span class="es">Agenda digital SmallClick: tu agenda, en línea 24/7.</span></h2>
+   <p class="lead"><span class="en">Your own booking page. Customers pick a service, a time and who serves them. You see everything from your phone, with no double bookings.</span><span class="es">Tu propia página de citas. Tus clientes eligen servicio, hora y con quién. Tú lo ves todo desde tu celular, sin citas encimadas.</span></p>
+   <ul class="ag-list">
+    <li><span class="en">Ready-made templates for barbers, salons, clinics, spas and more</span><span class="es">Plantillas para barberías, estéticas, consultorios, spas y más</span></li>
+    <li><span class="en">Panel with roles: owner, front desk and staff</span><span class="es">Panel con roles: dueño, recepción y empleados</span></li>
+    <li><span class="en">Your logo, your colors, your social media</span><span class="es">Tu logo, tus colores y tus redes sociales</span></li>
+   </ul>
+   <p class="ag-price" id="agPrice" hidden></p>
+   <div class="ctas">
+    <a class="btn primary" href="agenda/"><span class="en">See SmallClick Booking</span><span class="es">Conocer la Agenda</span></a>
+    <a class="btn" id="agWa" href="agenda/#planes" target="_blank" rel="noopener"><span class="en">Get your booking page</span><span class="es">Pide tu agenda</span></a>
+   </div>
+  </div>
+  <!-- Teléfono de muestra (dibujado con HTML/CSS, sin imágenes) -->
+  <div class="ag-phone" aria-hidden="true">
+   <div class="ag-top"><i>SA</i><b>Salón Aurora</b></div>
+   <p class="ag-h"><span class="en">Pick a time</span><span class="es">Elige la hora</span></p>
+   <div class="ag-days"><span>lun<b>14</b></span><span class="on">mar<b>15</b></span><span>mié<b>16</b></span><span>jue<b>17</b></span></div>
+   <div class="ag-times"><span>10:00</span><span class="off">10:30</span><span class="on">11:00</span><span>11:30</span><span class="off">12:00</span><span>12:30</span></div>
+   <span class="ag-cta"><span class="en">Book</span><span class="es">Reservar</span></span>
+  </div>
  </div>
 </section>
 
@@ -962,7 +1017,7 @@ h1,h2,h3,p,li,label{overflow-wrap:break-word}
 </dialog>
 
 <!-- Cada vez que edites config.js, sube el número (?v=3, ?v=4…) para que los navegadores bajen la versión nueva -->
-<script src="config.js?v=9"></script>
+<script src="config.js?v=10"></script>
 <script>
 {
 const CONFIG = window.SC_CONFIG || {
@@ -1081,7 +1136,7 @@ const setCur = (c) => {
   $$('option[data-p]').forEach((o) => o.textContent = 'SmallClick ' + (o.dataset.p === 'site' ? 'Site' : 'Landing') + ' — ' + money(p[o.dataset.p], c) + ' ' + c);
   $$('.cur button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cur === c)));
 };
-$$('.cur button').forEach((b) => b.addEventListener('click', () => { setCur(b.dataset.cur); tick(); renderServices(); }));
+$$('.cur button').forEach((b) => b.addEventListener('click', () => { setCur(b.dataset.cur); tick(); renderServices(); renderAgenda(); }));
 
 // Textos de la promo Care: aviso arriba de los precios, interruptores, nota en Care y casilla del formulario
 function renderCarePromo(p, c, l) {
@@ -1142,7 +1197,7 @@ const setLang = (l) => {
   if ($('#menuBtn')) $('#menuBtn').setAttribute('aria-label', $('#menuBtn').getAttribute('aria-expanded') === 'true' ? (l === 'es' ? 'Cerrar menú' : 'Close menu') : (l === 'es' ? 'Abrir menú' : 'Open menu'));
   $$('[data-ph-en]').forEach((i) => i.placeholder = i.dataset[l === 'es' ? 'phEs' : 'phEn']);
   $$('option[data-en]').forEach((o) => o.textContent = o.dataset[l]);
-  renderBiz(); renderServices(); renderTrust(); renderPortfolio(); renderReviews(); setCur(cur); tick();
+  renderBiz(); renderServices(); renderTrust(); renderPortfolio(); renderReviews(); setCur(cur); tick(); renderAgenda();
 };
 $$('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.set)));
 
@@ -1549,7 +1604,7 @@ if (CONFIG.whatsapp) {
 }
 /* Contacto: se muestra el correo y/o WhatsApp solo si están en config.js */
 const waNum = (CONFIG.whatsapp || '').replace(/\D/g, '');
-const waShow = waNum ? 'WhatsApp ' + waNum.slice(-10).replace(/(\d{2})(\d{4})(\d{4})/, '$1 $2 $3') : '';   // "WhatsApp 33 2804 3711"
+const waShow = waNum ? 'WhatsApp' : '';   // el número NO se muestra como texto; solo se usa dentro del enlace
 const waLink = () => 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(L() === 'es' ? 'Hola SmallClick, quiero información para mi página web.' : 'Hi SmallClick, I want info about a website.');
 const setContact = (a, kind) => {
   if (!a) return;
@@ -1598,6 +1653,7 @@ addEventListener('resize', () => { if (innerWidth > 1100) closeMenu(); else if (
 /* ---------- servicios ---------- */
 const SVC_ICONS = {
   web: 'M3 5h18v12H3zM8 21h8M12 17v4',
+  calendar: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4M8 14h3',
   brand: 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z',
   motion: 'M5 4l14 8-14 8zM2 8h2M1 12h3M2 16h2',
   social: 'M4 4h16v16H4zM4 9h16M9 4v16',
@@ -1616,6 +1672,21 @@ function renderServices() {
     return `<article class="svc">${ic}<h3>${esc(x['title_' + l] || '')}</h3><p>${esc(x['text_' + l] || '')}</p>${from}${go}</article>`;
   }).join('');
   $('#services').hidden = false;
+}
+
+/* ---------- Agenda digital: precio "desde" y botón "Pide tu agenda" (config.js → agenda) ---------- */
+function renderAgenda() {
+  const ag = CONFIG.agenda; if (!ag) return;
+  const es = L() === 'es', p = (ag.prices || {})[cur];
+  const el = $('#agPrice');
+  if (el && p && p.basico) {
+    el.innerHTML = `${es ? 'Desde' : 'From'} ${esc(money(p.basico, cur))} ${cur} <small>${es ? '/ mes' : '/ month'}</small>`;
+    el.hidden = false;
+  }
+  const wa = $('#agWa');
+  if (wa && waNum) {
+    wa.href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(es ? 'Hola SmallClick, quiero mi Agenda digital para mi negocio.' : 'Hi SmallClick, I want a booking page for my business.');
+  }
 }
 
 /* ---------- franja "Ya confían en nosotros" ---------- */

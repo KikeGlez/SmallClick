@@ -60,7 +60,7 @@ window.SC_CONFIG = {
   email: "",
 
   // 8b) Servicios: tarjetas de la sección "Todo lo que tu marca necesita".
-  //     icon: web, brand, motion, social, cube, megaphone (o déjalo vacío).
+  //     icon: web, calendar, brand, motion, social, cube, megaphone (o déjalo vacío).
   //     link: a dónde lleva el botón ("#pricing", "#work"…). Vacío = abre el formulario de cotización.
   //     fromPrice: "landing" muestra "Desde $499" con el precio de la sección 3.
   services: [
@@ -69,6 +69,11 @@ window.SC_CONFIG = {
       text_en: "Ready in days, in English and Spanish, built so customers call you, book and buy.",
       text_es: "Listas en días, en inglés y español, hechas para que te llamen, te reserven y te compren.",
       cta_en: "See pricing", cta_es: "Ver precios" },
+    { icon: "calendar", link: "agenda/",
+      title_en: "Online booking", title_es: "Agenda digital",
+      text_en: "Your own booking page: customers book 24/7, no double bookings, and you see everything from your phone.",
+      text_es: "Tu propia página de citas: tus clientes reservan 24/7, sin citas encimadas, y tú lo ves todo desde tu celular.",
+      cta_en: "See SmallClick Booking", cta_es: "Ver Agenda digital" },
     { icon: "brand", link: "#work",
       title_en: "Branding and logo", title_es: "Branding y logo",
       text_en: "Logo, colors and personality so people recognize your business at first sight.",
@@ -91,6 +96,26 @@ window.SC_CONFIG = {
       text_en: "Google, social media and campaigns so more customers find you.",
       text_es: "Google, redes y campañas para que más clientes te encuentren." }
   ],
+
+  // 8c) AGENDA DIGITAL SMALLCLICK (página agenda/ y sección "Agenda" del inicio)
+  //     ⚠️ Los precios son SUGERIDOS: cámbialos por los tuyos antes de publicar.
+  //     appUrl  = donde vive la app.  demoUrl = página de un negocio de ejemplo (vacío = sin botón de demo).
+  //     Los límites de cada plan (personas y cuentas) deben coincidir con la tabla plan_limits de Supabase.
+  agenda: {
+    appUrl: "https://agenda.smallclick.com.mx",
+    demoUrl: "",
+    prices: {                                    // mensual
+      USD: { basico: 19, pro: 39, premium: 69 },
+      MXN: { basico: 299, pro: 599, premium: 999 }
+    },
+    setup: { USD: 49, MXN: 790 },                // pago único: "te la dejamos lista" (0 = no se muestra)
+    logo:  { USD: 89, MXN: 1490 },               // diseño de logo (pago único)
+    limits: {
+      basico:  { staff: 1, users: 2 },
+      pro:     { staff: 5, users: 8 },
+      premium: { staff: null, users: null }      // null = ilimitado
+    }
+  },
 
   // 9) Portafolio: agrega tus proyectos reales (la imagen súbela a la carpeta portfolio/)
   //    logo: (opcional) logo del cliente para la franja "Ya confían en nosotros". Vacío = usa su captura de celular.
