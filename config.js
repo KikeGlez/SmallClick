@@ -64,16 +64,16 @@ window.SC_CONFIG = {
   //     link: a dónde lleva el botón ("#pricing", "#work"…). Vacío = abre el formulario de cotización.
   //     fromPrice: "landing" muestra "Desde $499" con el precio de la sección 3.
   services: [
+    { icon: "calendar", link: "agenda/",
+      title_en: "Online booking", title_es: "Agenda digital",
+      text_en: "Your own booking page: customers book 24/7, no double bookings, and you see it all from your phone. 14 days free.",
+      text_es: "Tu propia página de citas: tus clientes apartan 24/7, sin citas encimadas, y tú lo ves todo desde tu celular. 14 días gratis.",
+      cta_en: "See SmallClick Booking", cta_es: "Ver Agenda digital" },
     { icon: "web", fromPrice: "landing", link: "#pricing",
       title_en: "Websites and landing pages", title_es: "Páginas web y landing pages",
       text_en: "Ready in days, in English and Spanish, built so customers call you, book and buy.",
       text_es: "Listas en días, en inglés y español, hechas para que te llamen, te reserven y te compren.",
       cta_en: "See pricing", cta_es: "Ver precios" },
-    { icon: "calendar", link: "agenda/",
-      title_en: "Online booking", title_es: "Agenda digital",
-      text_en: "Your own booking page: customers book 24/7, no double bookings, and you see everything from your phone.",
-      text_es: "Tu propia página de citas: tus clientes reservan 24/7, sin citas encimadas, y tú lo ves todo desde tu celular.",
-      cta_en: "See SmallClick Booking", cta_es: "Ver Agenda digital" },
     { icon: "brand", link: "#work",
       title_en: "Branding and logo", title_es: "Branding y logo",
       text_en: "Logo, colors and personality so people recognize your business at first sight.",
@@ -97,7 +97,7 @@ window.SC_CONFIG = {
       text_es: "Google, redes y campañas para que más clientes te encuentren." }
   ],
 
-  // 8c) AGENDA DIGITAL SMALLCLICK · producto estrella (página agenda/ y sección "Agenda" del inicio)
+  // 8c) AGENDA DIGITAL SMALLCLICK · servicio principal (página agenda/ y sección "Agenda" del inicio)
   //     appUrl  = donde vive la app.  demoUrl = página de un negocio de ejemplo (vacío = sin botón de demo).
   //     ⚠️ Precios y límites deben coincidir con la tabla plan_limits de Supabase
   //        (precio_centavos: 9900 = $99). Ahí es donde se cobra de verdad.

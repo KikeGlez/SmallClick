@@ -87,7 +87,7 @@ details p { color: var(--muted); padding: 0 0 18px; max-width: 42em; }
 footer { padding: 28px max(5vw, 16px); display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; font-size: 14px; color: var(--muted); max-width: 1340px; margin: 0 auto; }
 
 /* =====================================================================
-   PRODUCTO ESTRELLA
+   SERVICIO PRINCIPAL
    ===================================================================== */
 .saltar { position: absolute; left: 12px; top: -60px; z-index: 60; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 999px; font-weight: 700; }
 .saltar:focus { top: 10px; }
@@ -240,3 +240,26 @@ h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em
 .ar-op .btn { min-height: 44px; padding: 0 18px; }
 .ar-op .btn:not(.primary) { border-color: var(--paper); color: var(--paper); }
 @media (max-width: 860px) { .arranque { grid-template-columns: minmax(0, 1fr); } }
+
+/* =====================================================================
+   COLORES FIJOS DE MARCA (se ven igual con el celular en modo claro u oscuro)
+   Las franjas oscuras SIEMPRE son tinta SmallClick con texto crema; antes se
+   invertían en modo oscuro y quedaban ilegibles.
+   ===================================================================== */
+:root { --tinta-fija: #15171C; --tinta-fija-2: light-dark(#15171C, #1C1E24); --crema-fija: #F6F1EA; --gris-fijo: #B9BCC4;
+  --franja-suave: light-dark(#FFE3D9, #17191E); --franja-sol: light-dark(#FFF0C7, #17191E); }
+.soft { background: var(--franja-suave); }
+.ink, .final-oscuro { background: var(--tinta-fija-2); color: var(--crema-fija); }
+.ink .lead { color: var(--gris-fijo); }
+.ink h2 { color: var(--crema-fija); }
+.dolores article { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .16); }
+.antes { color: var(--gris-fijo); }
+.giros li { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .18); color: var(--crema-fija); }
+.giros i { border-color: rgba(255, 255, 255, .35); }
+.planes-band { background: var(--franja-sol); }
+.arranque { background: var(--tinta-fija-2); color: var(--crema-fija); border: 1px solid light-dark(transparent, #2E3139); }
+.ar-txt p:last-child { color: var(--gris-fijo); }
+.ar-op li { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .18); }
+.ar-op .btn:not(.primary) { border-color: var(--crema-fija); color: var(--crema-fija); }
+.barra-movil { background: var(--tinta-fija); color: var(--crema-fija); border: 1px solid #2E3139; }
+.tabla-cmp { border-color: light-dark(#15171C, #2E3139); }
