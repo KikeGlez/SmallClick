@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agenda digital SmallClick · Reservas en línea para tu negocio</title>
-<meta name="description" content="Tu propia página de citas: tus clientes reservan 24/7, sin citas encimadas, y tú manejas tu agenda desde el celular. Online booking for small businesses.">
+<title>Agenda digital SmallClick · Tu página de citas desde $99 al mes</title>
+<meta name="description" content="Tu propia página de citas: tus clientes apartan 24/7, te confirman por WhatsApp y nunca se enciman dos citas. 14 días gratis. Desde $99 MXN al mes.">
 <link rel="canonical" href="https://smallclick.com.mx/agenda/">
 <meta name="theme-color" content="#FFF8F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
@@ -12,8 +12,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SmallClick">
 <meta property="og:url" content="https://smallclick.com.mx/agenda/">
-<meta property="og:title" content="Agenda digital SmallClick · Reservas en línea 24/7">
-<meta property="og:description" content="Tu propia página de citas para barberías, estéticas, consultorios, spas y más. Sin citas encimadas.">
+<meta property="og:title" content="Agenda digital SmallClick · Tu página de citas desde $99 al mes">
+<meta property="og:description" content="Tus clientes apartan 24/7 y te confirman por WhatsApp. Sin citas encimadas. 14 días gratis.">
 <meta property="og:image" content="https://smallclick.com.mx/img/og.jpg">
 <meta property="og:locale" content="es_MX">
 <meta property="og:locale:alternate" content="en_US">
@@ -22,17 +22,19 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FF5A36'/%3E%3Cpath d='M26 22 L26 50 L33 43.5 L38 53 L43.5 50.5 L38.5 41 L48 41 Z' fill='%2315171C' stroke='%2315171C' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="../fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="agenda.css?v=1">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Agenda digital SmallClick","serviceType":"Reservas en línea para negocios","provider":{"@type":"ProfessionalService","name":"SmallClick","url":"https://smallclick.com.mx/"},"areaServed":["MX","US"],"url":"https://smallclick.com.mx/agenda/"}</script>
+<link rel="stylesheet" href="agenda.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Agenda digital SmallClick","description":"Página de citas en línea para negocios: apartados 24/7, confirmación por WhatsApp y agenda sin empalmes.","brand":{"@type":"Brand","name":"SmallClick"},"offers":{"@type":"AggregateOffer","priceCurrency":"MXN","lowPrice":"99","highPrice":"209","offerCount":"3"},"url":"https://smallclick.com.mx/agenda/"}</script>
 <!-- El idioma guardado se aplica antes de pintar, para que no "parpadee" -->
 <script>try{var l=localStorage.getItem('sc-lang')||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en');document.documentElement.dataset.lang=l;document.documentElement.lang=l}catch(e){}</script>
 </head>
 <body>
 <!-- =====================================================================
-     AGENDA DIGITAL SMALLCLICK · página de venta del producto
+     AGENDA DIGITAL SMALLCLICK · página de venta (producto estrella)
      Textos en inglés y español (clases .en / .es, igual que el inicio).
-     Precios, límites y WhatsApp salen de ../config.js → agenda.
+     Precios, límites, prueba gratis y WhatsApp salen de ../config.js → agenda.
+     El número de WhatsApp nunca se muestra como texto: solo vive en los botones.
      ===================================================================== -->
+<a class="saltar" href="#principal"><span class="en">Skip to content</span><span class="es">Saltar al contenido</span></a>
 <header>
  <div class="bar">
   <a class="logo" href="../" aria-label="SmallClick"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" viewBox="0 0 364 64">
@@ -44,72 +46,148 @@
 </svg></a>
   <nav aria-label="Agenda">
    <a href="#como"><span class="en">How it works</span><span class="es">Cómo funciona</span></a>
-   <a href="#plantillas"><span class="en">Templates</span><span class="es">Plantillas</span></a>
-   <a href="#roles"><span class="en">Your team</span><span class="es">Tu equipo</span></a>
+   <a href="#incluye"><span class="en">Features</span><span class="es">Qué incluye</span></a>
    <a href="#planes"><span class="en">Plans</span><span class="es">Planes</span></a>
    <a href="#faq"><span class="en">FAQ</span><span class="es">Preguntas</span></a>
   </nav>
   <div class="lang" role="group" aria-label="Language / Idioma">
    <button type="button" data-set="en" aria-pressed="false">EN</button><button type="button" data-set="es" aria-pressed="true">ES</button>
   </div>
-  <a class="btn primary bar-cta" data-wa="agenda" href="#planes"><span class="en">Get yours</span><span class="es">Pide tu agenda</span></a>
+  <a class="btn primary bar-cta" data-wa="agenda" href="#planes"><span class="en">Try it free</span><span class="es">Pruébala gratis</span></a>
  </div>
 </header>
 
-<main>
+<main id="principal" tabindex="-1">
 <!-- ===== PORTADA ===== -->
-<section class="band">
+<section class="band hero-band">
  <div class="wrap hero">
   <div>
-   <p class="kick"><span class="en">SmallClick Booking</span><span class="es">Agenda digital SmallClick</span></p>
-   <h1><span class="en">Your customers book. You just show up.</span><span class="es">Tus clientes reservan. Tú solo atiendes.</span></h1>
-   <p class="lead"><span class="en">A booking page with your logo and your link. Customers pick a service, a day, a time and who serves them, 24/7, and two appointments can never overlap.</span><span class="es">Una página de citas con tu logo y tu propio link. Tus clientes eligen servicio, día, hora y con quién, las 24 horas, y dos citas nunca se pueden encimar.</span></p>
+   <p class="estrella"><span aria-hidden="true">★</span> <span class="en">SmallClick's star product</span><span class="es">El producto estrella de SmallClick</span></p>
+   <h1><span class="en">Your schedule fills up <em>by itself</em>.</span><span class="es">Tu agenda se llena <em>sola</em>.</span></h1>
+   <p class="lead"><span class="en">Your own booking page with your logo. Customers pick a service, day and time 24/7, send you a WhatsApp to confirm, and two appointments can never overlap.</span><span class="es">Tu propia página de citas con tu logo. Tus clientes eligen servicio, día y hora las 24 horas, te mandan un WhatsApp para confirmar y dos citas nunca se pueden encimar.</span></p>
+   <div class="precio-hero" id="precioHero" hidden></div>
    <div class="ctas">
-    <a class="btn primary" data-wa="agenda" href="#planes"><span class="en">Get your booking page</span><span class="es">Pide tu agenda</span></a>
-    <a class="btn" id="demo" href="#" target="_blank" rel="noopener" hidden><span class="en">Try a live demo</span><span class="es">Probar la demo</span></a>
+    <a class="btn primary grande" data-wa="agenda" href="#planes"><span class="en">Start your free trial</span><span class="es">Empieza tu prueba gratis</span></a>
+    <a class="btn grande" href="#como"><span class="en">See how it works</span><span class="es">Ver cómo funciona</span></a>
+    <a class="btn grande" id="demo" href="#" target="_blank" rel="noopener" hidden><span class="en">Live demo</span><span class="es">Ver demo</span></a>
    </div>
-   <p class="note" id="desde" hidden></p>
+   <ul class="confianza">
+    <li><span class="en">No contracts</span><span class="es">Sin plazos forzosos</span></li>
+    <li><span class="en">Cancel anytime</span><span class="es">Cancela cuando quieras</span></li>
+    <li><span class="en">We set it up for you</span><span class="es">Te la dejamos lista</span></li>
+   </ul>
   </div>
-  <!-- Teléfono de muestra: la reserva en 3 toques (HTML/CSS, sin imágenes) -->
+
+  <!-- Teléfono animado: elegir → apartar → WhatsApp → confirmada. HTML/CSS, sin imágenes.
+       Con "reducir movimiento" se queda quieto en la pantalla final. -->
+  <div class="hero-visual">
+  <!-- Fotos de ejemplo detrás del teléfono (decorativas) -->
+  <img class="foto f1" src="img/rizos.webp" alt="" width="520" height="781" fetchpriority="high">
+  <img class="foto f2" src="img/pixie.webp" alt="" width="520" height="781">
+  <span class="sello" aria-hidden="true"><span class="en">✓ Booked while you slept</span><span class="es">✓ Reservó mientras dormías</span></span>
   <div class="phone" aria-hidden="true">
    <div class="ph-top"><i>SA</i><span><b>Salón Aurora</b><small>agenda.smallclick.com.mx/salon-aurora</small></span></div>
-   <div class="ph-step"><span class="en">1 · Service</span><span class="es">1 · Servicio</span></div>
-   <div class="ph-row on"><span><span class="en">Haircut &amp; style</span><span class="es">Corte y peinado</span><small>1 h</small></span><b>$350</b></div>
-   <div class="ph-row"><span>Balayage<small>3 h</small></span><b><span class="en">From</span><span class="es">Desde</span> $1,800</b></div>
-   <div class="ph-step"><span class="en">2 · Day and time</span><span class="es">2 · Día y hora</span></div>
-   <div class="ph-days"><span>lun<b>14</b></span><span class="on">mar<b>15</b></span><span>mié<b>16</b></span><span>jue<b>17</b></span></div>
-   <div class="ph-times"><span>10:00</span><span class="off">10:30</span><span class="on">11:00</span><span>11:30</span></div>
-   <div class="ph-ok"><span class="en">✓ Booked · added to your calendar</span><span class="es">✓ Reservada · agregada a tu calendario</span></div>
+   <div class="ph-pantallas">
+    <div class="ph-p p1">
+     <div class="ph-step"><span class="en">1 · Service</span><span class="es">1 · Servicio</span></div>
+     <div class="ph-row on"><span><span class="en">Haircut &amp; style</span><span class="es">Corte y peinado</span><small>1 h</small></span><b>$350</b></div>
+     <div class="ph-row"><span>Balayage<small>3 h</small></span><b><span class="en">From</span><span class="es">Desde</span> $1,800</b></div>
+     <div class="ph-row"><span><span class="en">Keratin</span><span class="es">Keratina</span><small>2 h 30</small></span><b>$1,400</b></div>
+    </div>
+    <div class="ph-p p2">
+     <div class="ph-step"><span class="en">2 · Day and time</span><span class="es">2 · Día y hora</span></div>
+     <div class="ph-days"><span>lun<b>14</b></span><span class="on">mar<b>15</b></span><span>mié<b>16</b></span><span>jue<b>17</b></span></div>
+     <div class="ph-times"><span>10:00</span><span class="off">10:30</span><span class="on">11:00</span><span>11:30</span><span class="off">12:00</span><span>12:30</span><span>13:00</span><span>13:30</span></div>
+    </div>
+    <div class="ph-p p3">
+     <div class="ph-ok"><b><span class="en">Time held!</span><span class="es">¡Horario apartado!</span></b><span><span class="en">Code</span><span class="es">Código</span> <code>K7P2</code></span></div>
+     <div class="ph-wa"><span class="en">Confirm on WhatsApp</span><span class="es">Confirmar por WhatsApp</span></div>
+    </div>
+    <div class="ph-p p4">
+     <div class="ph-chat"><span class="burbuja yo"><span class="en">Hi! I booked Tue 15 at 11:00, code K7P2. Can you confirm?</span><span class="es">¡Hola! Aparté el mar 15 a las 11:00, código K7P2. ¿Me confirman?</span></span>
+      <span class="burbuja ellos"><span class="en">Confirmed! See you then 💇‍♀️</span><span class="es">¡Confirmada! Te esperamos 💇‍♀️</span></span></div>
+    </div>
+   </div>
+  </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== ¿TE SUENA? ===== -->
+<section class="band ink" id="dolor">
+ <div class="wrap">
+  <h2><span class="en">Sound familiar?</span><span class="es">¿Te suena?</span></h2>
+  <div class="dolores">
+   <article><p class="antes"><span class="en">"What time do you have?" all day long on WhatsApp.</span><span class="es">"¿A qué hora tienes?" todo el día en WhatsApp.</span></p>
+    <p class="despues"><span class="en">Your page answers for you, 24/7.</span><span class="es">Tu página contesta por ti, las 24 horas.</span></p></article>
+   <article><p class="antes"><span class="en">Two customers, same time, one chair.</span><span class="es">Dos clientes, misma hora, una sola silla.</span></p>
+    <p class="despues"><span class="en">It can't happen: the system won't allow it.</span><span class="es">No puede pasar: el sistema no lo permite.</span></p></article>
+   <article><p class="antes"><span class="en">Notebooks, sticky notes and lost messages.</span><span class="es">Libreta, papelitos y mensajes perdidos.</span></p>
+    <p class="despues"><span class="en">Your whole day on your phone, in order.</span><span class="es">Todo tu día en tu celular, en orden.</span></p></article>
   </div>
  </div>
 </section>
 
 <!-- ===== CÓMO FUNCIONA ===== -->
-<section class="band soft" id="como">
+<section class="band" id="como">
  <div class="wrap">
-  <h2><span class="en">Live in three steps.</span><span class="es">Lista en tres pasos.</span></h2>
-  <div class="steps">
-   <div class="step"><b class="n">1</b><h3><span class="en">We set it up</span><span class="es">Te la dejamos lista</span></h3>
-    <p><span class="en">Pick your template, send your logo, services and hours. You get your link and your panel.</span><span class="es">Eliges tu plantilla y nos mandas logo, servicios y horario. Recibes tu link y tu panel.</span></p></div>
-   <div class="step"><b class="n">2</b><h3><span class="en">Share your link</span><span class="es">Comparte tu link</span></h3>
-    <p><span class="en">On WhatsApp, Instagram, Facebook, TikTok or Google. Customers book in seconds, no app needed.</span><span class="es">En WhatsApp, Instagram, Facebook, TikTok o Google. Tus clientes reservan en segundos, sin descargar nada.</span></p></div>
-   <div class="step"><b class="n">3</b><h3><span class="en">Run your day</span><span class="es">Maneja tu día</span></h3>
-    <p><span class="en">See today's bookings, confirm, add walk-ins and block hours from your phone.</span><span class="es">Ve las citas del día, confirma, agrega a quien llega sin cita y bloquea horas desde tu celular.</span></p></div>
+  <h2><span class="en">This is how your customers book.</span><span class="es">Así reservan tus clientes.</span></h2>
+  <ol class="steps">
+   <li class="step"><b class="n">1</b><h3><span class="en">They pick</span><span class="es">Eligen</span></h3>
+    <p><span class="en">Service, day, time and who serves them. Only free times show up.</span><span class="es">Servicio, día, hora y con quién. Solo aparecen los horarios libres.</span></p></li>
+   <li class="step"><b class="n">2</b><h3><span class="en">They hold it</span><span class="es">Apartan</span></h3>
+    <p><span class="en">With just their name. They get a code and send it to you on WhatsApp.</span><span class="es">Solo con su nombre. Reciben un código y te lo mandan por WhatsApp.</span></p></li>
+   <li class="step"><b class="n">3</b><h3><span class="en">You confirm</span><span class="es">Confirmas</span></h3>
+    <p><span class="en">One tap in your panel. If nobody confirms, the time frees up on its own.</span><span class="es">Un toque en tu panel. Si nadie confirma, el horario se libera solo.</span></p></li>
+  </ol>
+ </div>
+</section>
+
+<!-- ===== EJEMPLO CON FOTOS ===== -->
+<section class="band vitrina">
+ <div class="wrap">
+  <div class="vit-cab">
+   <div>
+    <h2><span class="en">Your work deserves to look this good.</span><span class="es">Tu trabajo merece verse así de bien.</span></h2>
+    <p class="lead"><span class="en">A page with your brand, your services and your prices, ready to share. Example: Salón Aurora.</span><span class="es">Una página con tu marca, tus servicios y tus precios, lista para compartir. Ejemplo: Salón Aurora.</span></p>
+   </div>
+   <a class="btn primary" data-wa="agenda" href="#planes"><span class="en">I want mine</span><span class="es">Quiero la mía</span></a>
+  </div>
+  <ul class="galeria">
+   <li><img src="img/bob.webp" alt="Corte bob" width="520" height="781" loading="lazy"><span><b>Bob</b><span class="en">from $350</span><span class="es">desde $350</span></span></li>
+   <li><img src="img/pixie.webp" alt="Corte pixie" width="520" height="781" loading="lazy"><span><b>Pixie</b><span class="en">from $300</span><span class="es">desde $300</span></span></li>
+   <li><img src="img/rizos.webp" alt="Rizos definidos" width="520" height="781" loading="lazy"><span><b><span class="en">Curls</span><span class="es">Rizos</span></b><span class="en">from $450</span><span class="es">desde $450</span></span></li>
+   <li><img src="img/capas.webp" alt="Corte en capas" width="520" height="781" loading="lazy"><span><b><span class="en">Layers</span><span class="es">Capas</span></b><span class="en">from $380</span><span class="es">desde $380</span></span></li>
+  </ul>
+ </div>
+</section>
+
+<!-- ===== COMPARACIÓN ===== -->
+<section class="band soft">
+ <div class="wrap">
+  <h2><span class="en">Notebook and WhatsApp vs. your own booking page.</span><span class="es">Libreta y WhatsApp vs. tu propia agenda.</span></h2>
+  <div class="tabla-cmp" role="table" aria-label="Comparación / Comparison">
+   <div class="fila cab" role="row"><span role="columnheader"></span><span role="columnheader"><span class="en">Notebook + WhatsApp</span><span class="es">Libreta + WhatsApp</span></span><span role="columnheader" class="sc"><span class="en">SmallClick Booking</span><span class="es">Agenda SmallClick</span></span></div>
+   <div class="fila" role="row"><span role="rowheader"><span class="en">Customers book at 11 p.m.</span><span class="es">Reservan a las 11 de la noche</span></span><span role="cell" class="no">✕</span><span role="cell" class="si">✓</span></div>
+   <div class="fila" role="row"><span role="rowheader"><span class="en">Impossible to double book</span><span class="es">Imposible encimar citas</span></span><span role="cell" class="no">✕</span><span role="cell" class="si">✓</span></div>
+   <div class="fila" role="row"><span role="rowheader"><span class="en">Your prices always up to date</span><span class="es">Tus precios siempre al día</span></span><span role="cell" class="no">✕</span><span role="cell" class="si">✓</span></div>
+   <div class="fila" role="row"><span role="rowheader"><span class="en">Each team member sees their own schedule</span><span class="es">Cada quien de tu equipo ve su agenda</span></span><span role="cell" class="no">✕</span><span role="cell" class="si">✓</span></div>
+   <div class="fila" role="row"><span role="rowheader"><span class="en">A link for Instagram, Facebook and TikTok</span><span class="es">Un link para Instagram, Facebook y TikTok</span></span><span role="cell" class="no">✕</span><span role="cell" class="si">✓</span></div>
   </div>
  </div>
 </section>
 
 <!-- ===== LO QUE INCLUYE ===== -->
-<section class="band">
+<section class="band" id="incluye">
  <div class="wrap">
   <h2><span class="en">Everything a busy business needs.</span><span class="es">Todo lo que un negocio ocupado necesita.</span></h2>
   <div class="feats">
    <article><h3><span class="en">No double bookings</span><span class="es">Cero citas encimadas</span></h3><p><span class="en">Each person has their own schedule. If two customers tap the same time, only one gets it.</span><span class="es">Cada persona tiene su propia agenda. Si dos clientes eligen la misma hora al mismo tiempo, solo uno se la queda.</span></p></article>
-   <article><h3><span class="en">Your brand</span><span class="es">Con tu marca</span></h3><p><span class="en">Your logo, your colors and buttons for WhatsApp, maps, Facebook, Instagram and TikTok.</span><span class="es">Tu logo, tus colores y botones de WhatsApp, mapa, Facebook, Instagram y TikTok.</span></p></article>
-   <article><h3><span class="en">Calendar sync</span><span class="es">A su calendario</span></h3><p><span class="en">Customers add their booking to Google or iPhone. Your team sees theirs in their own calendar.</span><span class="es">Tus clientes agregan su cita a Google o iPhone. Tu equipo ve la suya en su propio calendario.</span></p></article>
+   <article><h3><span class="en">Confirm on WhatsApp</span><span class="es">Confirmas por WhatsApp</span></h3><p><span class="en">Holds that aren't confirmed free up on their own. No pranks, no ghost bookings.</span><span class="es">Los apartados que nadie confirma se liberan solos. Sin bromas ni citas fantasma.</span></p></article>
+   <article><h3><span class="en">Your brand</span><span class="es">Con tu marca</span></h3><p><span class="en">Your logo, colors, exact Google Maps pin and buttons for WhatsApp, Facebook, Instagram and TikTok.</span><span class="es">Tu logo, tus colores, tu ubicación exacta en Google Maps y botones de WhatsApp, Facebook, Instagram y TikTok.</span></p></article>
+   <article><h3><span class="en">Your team, each with their access</span><span class="es">Tu equipo, cada quien con su acceso</span></h3><p><span class="en">Owner sees everything. Front desk runs the schedule. Staff see only their own bookings.</span><span class="es">El dueño ve todo. Recepción maneja la agenda. Cada empleado ve solo sus citas.</span></p></article>
+   <article><h3><span class="en">On your calendar</span><span class="es">En tu calendario</span></h3><p><span class="en">Your bookings in Google Calendar or iPhone. Your customers can add theirs too.</span><span class="es">Tus citas en Google Calendar o iPhone. Tus clientes también agregan la suya.</span></p></article>
    <article><h3><span class="en">Easy for everyone</span><span class="es">Fácil para todos</span></h3><p><span class="en">Larger text, dark mode and high contrast, so older customers can book too.</span><span class="es">Letra más grande, modo oscuro y alto contraste, para que también reserven tus clientes mayores.</span></p></article>
-   <article><h3><span class="en">Hours and days off</span><span class="es">Horario y descansos</span></h3><p><span class="en">Set your hours, block holidays or lunch breaks, and nobody can book then.</span><span class="es">Pones tu horario, bloqueas vacaciones o la hora de comida, y nadie puede reservar ahí.</span></p></article>
-   <article><h3><span class="en">Safe by design</span><span class="es">Segura de origen</span></h3><p><span class="en">Each business only sees its own data, and each person only what their role allows.</span><span class="es">Cada negocio ve solo sus datos y cada persona solo lo que su rol le permite.</span></p></article>
   </div>
  </div>
 </section>
@@ -117,70 +195,53 @@
 <!-- ===== PLANTILLAS POR GIRO (se llenan desde agenda.js) ===== -->
 <section class="band ink" id="plantillas">
  <div class="wrap">
-  <h2><span class="en">A template for your kind of business.</span><span class="es">Una plantilla para tu giro.</span></h2>
-  <p class="lead"><span class="en">Each one has its own colors, fonts and the right question when booking: the car model for a garage, the pet's name for a vet.</span><span class="es">Cada una trae sus colores, sus letras y la pregunta correcta al reservar: el modelo del auto en un taller, el nombre de la mascota en una veterinaria.</span></p>
+  <h2><span class="en">Made for your kind of business.</span><span class="es">Hecha para tu giro.</span></h2>
+  <p class="lead"><span class="en">Each template has its own colors, fonts and services ready to edit.</span><span class="es">Cada plantilla trae sus colores, sus letras y sus servicios listos para editar.</span></p>
   <ul class="giros" id="giros"></ul>
  </div>
 </section>
 
-<!-- ===== ROLES ===== -->
-<section class="band" id="roles">
- <div class="wrap">
-  <h2><span class="en">Your team, each with their own access.</span><span class="es">Tu equipo, cada quien con su acceso.</span></h2>
-  <div class="roles">
-   <article><h3><span class="en">Owner</span><span class="es">Dueño</span></h3><p><span class="en">Everything: full schedule, earnings, services, prices, hours, logo and team.</span><span class="es">Todo: agenda completa, ingresos, servicios, precios, horario, logo y equipo.</span></p></article>
-   <article><h3><span class="en">Front desk</span><span class="es">Recepción</span></h3><p><span class="en">Everyone's schedule: add, confirm and cancel. No prices or earnings.</span><span class="es">La agenda de todos: agregar, confirmar y cancelar. Sin precios ni ingresos.</span></p></article>
-   <article><h3><span class="en">Staff</span><span class="es">Empleado</span></h3><p><span class="en">Only their own bookings, and they can block their own hours.</span><span class="es">Solo sus propias citas, y puede bloquear sus horas.</span></p></article>
-   <article><h3><span class="en">Customers</span><span class="es">Clientes</span></h3><p><span class="en">No account needed: they book with their name and WhatsApp.</span><span class="es">Sin crear cuenta: reservan con su nombre y su WhatsApp.</span></p></article>
-  </div>
- </div>
-</section>
-
-<!-- ===== PLANES (precios y límites desde config.js) ===== -->
-<section class="band soft" id="planes">
+<!-- ===== PLANES (precios, límites y prueba gratis desde config.js) ===== -->
+<section class="band planes-band" id="planes">
  <div class="wrap">
   <div class="head">
-   <h2><span class="en">Simple monthly plans.</span><span class="es">Planes mensuales claros.</span></h2>
+   <div>
+    <p class="estrella"><span aria-hidden="true">★</span> <span id="pruebaTxt"></span></p>
+    <h2><span class="en">Less than a coffee a week.</span><span class="es">Menos que un café a la semana.</span></h2>
+   </div>
    <div class="cur" role="group" aria-label="Currency / Moneda"><button type="button" data-cur="USD" aria-pressed="false">USD $</button><button type="button" data-cur="MXN" aria-pressed="true">MXN $</button></div>
   </div>
   <div class="plans" id="plans"></div>
+  <ul class="todos" id="todos"></ul>
+  <div class="arranque" id="arranque" hidden></div>
   <div class="extras" id="extras"></div>
-  <p class="small"><span class="en">Cancel anytime. Your data is yours.</span><span class="es">Cancela cuando quieras. Tus datos son tuyos.</span></p>
- </div>
-</section>
-
-<!-- ===== PRÓXIMAMENTE (honesto: aún no está) ===== -->
-<section class="band">
- <div class="wrap soon">
-  <h2><span class="en">Coming soon.</span><span class="es">Muy pronto.</span></h2>
-  <ul>
-   <li><span class="en">Automatic WhatsApp reminders the day before.</span><span class="es">Recordatorios automáticos por WhatsApp un día antes.</span></li>
-   <li><span class="en">Two-way Google Calendar sync.</span><span class="es">Sincronización completa con Google Calendar.</span></li>
-   <li><span class="en">Photo gallery for each business.</span><span class="es">Galería de fotos para cada negocio.</span></li>
-  </ul>
+  <p class="small"><span class="en">Monthly plans. Cancel anytime. Your data is yours and is never deleted.</span><span class="es">Planes mensuales. Cancela cuando quieras. Tus datos son tuyos y nunca se borran.</span></p>
  </div>
 </section>
 
 <!-- ===== PREGUNTAS ===== -->
-<section class="band" id="faq" style="padding-top:0">
+<section class="band" id="faq">
  <div class="wrap faq">
   <h2><span class="en">Questions? Good.</span><span class="es">¿Preguntas? Qué bien.</span></h2>
-  <details><summary><span class="en">Do my customers need to download an app?</span><span class="es">¿Mis clientes tienen que descargar una app?</span></summary><p><span class="en">No. They open your link and book from any phone or computer.</span><span class="es">No. Abren tu link y reservan desde cualquier celular o computadora.</span></p></details>
-  <details><summary><span class="en">How do I get into my panel?</span><span class="es">¿Cómo entro a mi panel?</span></summary><p><span class="en">You get an email to create your own password. Nobody else knows it, not even us.</span><span class="es">Te llega un correo para crear tu propia contraseña. Nadie más la conoce, ni nosotros.</span></p></details>
-  <details><summary><span class="en">Can two customers book the same time?</span><span class="es">¿Se pueden encimar dos citas?</span></summary><p><span class="en">No. The system checks it at the exact moment of booking, even if both tap at the same second.</span><span class="es">No. El sistema lo revisa en el momento exacto de reservar, aunque los dos toquen en el mismo segundo.</span></p></details>
+  <details><summary><span class="en">Do my customers need an app or an account?</span><span class="es">¿Mis clientes necesitan una app o una cuenta?</span></summary><p><span class="en">No. They open your link, pick a time and write their name. That's it.</span><span class="es">No. Abren tu link, eligen la hora y escriben su nombre. Nada más.</span></p></details>
+  <details><summary><span class="en">How is a booking confirmed?</span><span class="es">¿Cómo se confirma una cita?</span></summary><p><span class="en">The customer sends you their code on WhatsApp and you tap "Confirm" in your panel. If nobody confirms in 30 minutes (you choose), the time frees up.</span><span class="es">Tu cliente te manda su código por WhatsApp y tú tocas "Confirmar" en tu panel. Si nadie confirma en 30 minutos (tú eliges el tiempo), el horario se libera.</span></p></details>
+  <details><summary><span class="en">Can two customers book the same time?</span><span class="es">¿Se pueden encimar dos citas?</span></summary><p><span class="en">No. The system checks at the exact moment, even if both tap at the same second.</span><span class="es">No. El sistema lo revisa en el momento exacto, aunque los dos toquen en el mismo segundo.</span></p></details>
+  <details><summary><span class="en">What does the free trial include?</span><span class="es">¿Qué incluye la prueba gratis?</span></summary><p><span class="en">Everything. Use it with your real customers. If you don't continue, nothing is charged.</span><span class="es">Todo. Úsala con tus clientes reales. Si no continúas, no se te cobra nada.</span></p></details>
+  <details><summary><span class="en">How do I pay?</span><span class="es">¿Cómo pago?</span></summary><p><span class="en">From your panel, with a card or Mercado Pago, charged monthly. You can change plans or cancel from there.</span><span class="es">Desde tu panel, con tarjeta o Mercado Pago, cada mes. Ahí mismo cambias de plan o cancelas.</span></p></details>
+  <details><summary><span class="en">What if I stop paying?</span><span class="es">¿Y si dejo de pagar?</span></summary><p><span class="en">You get 5 days of grace. Then bookings pause, but nothing is deleted: when you pay, everything comes back as it was.</span><span class="es">Tienes 5 días de gracia. Después se pausan las reservas, pero no se borra nada: al pagar, todo vuelve tal cual.</span></p></details>
+  <details><summary><span class="en">What if I switch to a smaller plan?</span><span class="es">¿Y si cambio a un plan más chico?</span></summary><p><span class="en">Nothing is deleted. Whatever doesn't fit your new plan is paused, and it all comes back when you upgrade again.</span><span class="es">No se borra nada. Lo que no quepa en tu nuevo plan queda en pausa y todo vuelve cuando subes otra vez.</span></p></details>
   <details><summary><span class="en">I don't have a logo.</span><span class="es">No tengo logo.</span></summary><p><span class="en">We design it for you. Until then, your page shows your initials in your brand color.</span><span class="es">Te lo diseñamos. Mientras, tu página muestra tus iniciales con el color de tu marca.</span></p></details>
   <details><summary><span class="en">Can I change prices and hours myself?</span><span class="es">¿Puedo cambiar precios y horario yo solo?</span></summary><p><span class="en">Yes, from your panel, and they show up on your page right away.</span><span class="es">Sí, desde tu panel, y se ven al momento en tu página.</span></p></details>
-  <details><summary><span class="en">I already have a website.</span><span class="es">Ya tengo página web.</span></summary><p><span class="en">Perfect: add a "Book now" button that opens your booking page.</span><span class="es">Perfecto: le agregamos un botón de "Reservar" que abre tu agenda.</span></p></details>
  </div>
 </section>
 
 <section class="band final">
  <div class="wrap">
   <h2><span class="en">Stop answering "what time do you have?"</span><span class="es">Deja de contestar "¿a qué hora tienes?"</span></h2>
-  <p><span class="en">Your booking page answers for you, 24/7.</span><span class="es">Tu agenda contesta por ti, las 24 horas.</span></p>
+  <p id="finalTxt"></p>
   <div class="ctas">
-   <a class="btn primary" data-wa="agenda" href="#planes"><span class="en">Get your booking page</span><span class="es">Pide tu agenda</span></a>
-   <a class="btn" id="panelLink" href="#"><span class="en">Log in to my panel</span><span class="es">Entrar a mi panel</span></a>
+   <a class="btn primary grande" data-wa="agenda" href="#planes"><span class="en">Start your free trial</span><span class="es">Empieza tu prueba gratis</span></a>
+   <a class="btn grande" id="panelLink" href="#"><span class="en">Log in to my panel</span><span class="es">Entrar a mi panel</span></a>
   </div>
  </div>
 </section>
@@ -191,7 +252,13 @@
  <a href="../privacy.html"><span class="en">Privacy policy</span><span class="es">Aviso de privacidad</span></a>
 </footer>
 
-<script src="../config.js?v=10"></script>
-<script src="agenda.js?v=1"></script>
+<!-- Barra fija en celular: el precio y el botón siempre a la mano -->
+<div class="barra-movil" id="barraMovil">
+ <span id="barraPrecio"></span>
+ <a class="btn primary" data-wa="agenda" href="#planes"><span class="en">Try it free</span><span class="es">Pruébala gratis</span></a>
+</div>
+
+<script src="../config.js?v=11"></script>
+<script src="agenda.js?v=3"></script>
 </body>
 </html>

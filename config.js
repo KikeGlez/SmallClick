@@ -97,18 +97,26 @@ window.SC_CONFIG = {
       text_es: "Google, redes y campañas para que más clientes te encuentren." }
   ],
 
-  // 8c) AGENDA DIGITAL SMALLCLICK (página agenda/ y sección "Agenda" del inicio)
-  //     ⚠️ Los precios son SUGERIDOS: cámbialos por los tuyos antes de publicar.
+  // 8c) AGENDA DIGITAL SMALLCLICK · producto estrella (página agenda/ y sección "Agenda" del inicio)
   //     appUrl  = donde vive la app.  demoUrl = página de un negocio de ejemplo (vacío = sin botón de demo).
-  //     Los límites de cada plan (personas y cuentas) deben coincidir con la tabla plan_limits de Supabase.
+  //     ⚠️ Precios y límites deben coincidir con la tabla plan_limits de Supabase
+  //        (precio_centavos: 9900 = $99). Ahí es donde se cobra de verdad.
+  //     trialDays = días de prueba gratis de cada negocio nuevo (0 = no se anuncia).
   agenda: {
     appUrl: "https://agenda.smallclick.com.mx",
     demoUrl: "",
+    trialDays: 14,
     prices: {                                    // mensual
-      USD: { basico: 19, pro: 39, premium: 69 },
-      MXN: { basico: 299, pro: 599, premium: 999 }
+      USD: { basico: 6, pro: 8, premium: 12 },
+      MXN: { basico: 99, pro: 129, premium: 209 }
     },
-    setup: { USD: 49, MXN: 790 },                // pago único: "te la dejamos lista" (0 = no se muestra)
+    // Paquete Arranque (pago único): te la dejamos lista + los primeros meses del plan.
+    // Se registra en tu panel de admin con "Registrar pago" (3 meses y el monto). null = no se muestra.
+    arranque: {
+      months: 3,
+      USD: { basico: 27, pro: 33, premium: 44 },
+      MXN: { basico: 499, pro: 599, premium: 799 }
+    },
     logo:  { USD: 89, MXN: 1490 },               // diseño de logo (pago único)
     limits: {
       basico:  { staff: 1, users: 2 },
