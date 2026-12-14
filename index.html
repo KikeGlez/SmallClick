@@ -622,16 +622,19 @@ h1,h2,h3,p,li,label{overflow-wrap:break-word}
 /* =====================================================================
    AGENDA DIGITAL (sección del inicio)
    ===================================================================== */
-.ag-band{background:var(--sunny-soft)}
-.ag{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
-.ag .lead{margin:18px 0 20px}
-.ag-new{display:inline-block;background:var(--ink);color:var(--paper);font:700 13px/1 var(--sans);padding:8px 12px;border-radius:999px;margin-bottom:16px}
+.ag-band{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.ag-band::before{content:"";position:absolute;inset:auto -10% -40% auto;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--click) 45%,transparent),transparent);pointer-events:none}
+.ag{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center;position:relative}
+.ag h2{font-size:clamp(34px,4.6vw,56px)}
+.ag .lead{margin:18px 0 20px;color:light-dark(#C9C5BE,#5A5E68)}
+.ag-new{display:inline-flex;gap:8px;align-items:center;background:var(--sunny);color:#15171C;font:700 14px/1 var(--sans);padding:9px 14px;border-radius:999px;margin-bottom:18px;border:2px solid #15171C;box-shadow:3px 3px 0 0 var(--click)}
 .ag-list{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
 .ag-list li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px}
-.ag-list li::before{content:"";width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%23C2361A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
-.ag-price{font:800 20px/1.2 var(--display);margin:0 0 20px}
-.ag-price small{font:500 15px var(--sans);color:var(--muted)}
-.ag-phone{justify-self:center;width:min(300px,100%);background:#FBF0F2;color:#2C1A24;border:2px solid light-dark(#15171C,#000);border-radius:32px;padding:18px 16px 20px;box-shadow:10px 10px 0 0 var(--click);font-size:13px}
+.ag-list li::before{content:"";width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--click) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%2315171C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.ag-price{font:800 clamp(26px,3vw,34px)/1.1 var(--display);margin:0 0 20px;color:var(--sunny)}
+.ag-price small{font:500 15px var(--sans);color:light-dark(#C9C5BE,#5A5E68);display:block;margin-top:6px}
+.ag .btn:not(.primary){border-color:var(--paper);color:var(--paper)}
+.ag-phone{justify-self:center;width:min(300px,100%);background:#FBF0F2;color:#2C1A24;border:2px solid #000;border-radius:32px;padding:18px 16px 20px;box-shadow:12px 12px 0 0 var(--click);font-size:13px;rotate:2deg}
 .ag-top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .ag-top i{width:34px;height:34px;border-radius:10px;background:#B0306A;color:#fff;display:grid;place-items:center;font:700 12px var(--sans);font-style:normal}
 .ag-top b{font:800 16px var(--display)}
@@ -642,8 +645,13 @@ h1,h2,h3,p,li,label{overflow-wrap:break-word}
 .ag-times{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-weight:700}
 .ag-times .off{opacity:.35;text-decoration:line-through}
 .ag-days .on,.ag-times .on{background:#B0306A;border-color:#B0306A;color:#fff}
-.ag-cta{display:block;margin-top:14px;background:#B0306A;color:#fff;text-align:center;border-radius:12px;padding:12px;font-weight:700}
-@media (max-width:860px){.ag{grid-template-columns:minmax(0,1fr)}.ag-phone{width:min(280px,100%)}}
+.ag-cta{display:block;margin-top:14px;background:#E7F6EC;color:#135C2C;text-align:center;border-radius:12px;padding:12px;font-weight:800}
+.ag-visual{position:relative;justify-self:center;width:min(440px,100%);display:grid;place-items:center;padding:24px 0}
+.ag-foto{position:absolute;width:44%;height:auto;aspect-ratio:520/781;object-fit:cover;border-radius:20px;border:2px solid #000}
+.ag-foto.a1{left:0;top:2%;rotate:-7deg;box-shadow:6px 6px 0 0 var(--sunny)}
+.ag-foto.a2{right:-2%;bottom:0;rotate:6deg;box-shadow:6px 6px 0 0 var(--mint)}
+.ag-visual .ag-phone{position:relative;z-index:1}
+@media (max-width:860px){.ag{grid-template-columns:minmax(0,1fr)}.ag-phone{width:min(280px,100%);rotate:0deg}.ag-visual{width:min(360px,100%)}}
 </style>
 </head>
 <body>
@@ -658,9 +666,9 @@ h1,h2,h3,p,li,label{overflow-wrap:break-word}
 <g transform="translate(0 50.48)"><path d="M253.416 0.784Q249.048 0.784 245.57600000000002 -0.392Q242.104 -1.568 239.668 -3.976Q237.232 -6.384 235.972 -9.884Q234.71200000000002 -13.384 234.71200000000002 -18.088Q234.71200000000002 -22.904 236.0 -26.544Q237.288 -30.184 239.724 -32.704Q242.16 -35.224000000000004 245.464 -36.484Q248.768 -37.744 252.8 -37.744Q255.99200000000002 -37.744 258.65200000000004 -36.96Q261.312 -36.176 263.27200000000005 -34.636Q265.232 -33.096000000000004 266.324 -30.94Q267.416 -28.784 267.472 -26.04L259.128 -23.744Q259.128 -26.04 258.148 -27.496000000000002Q257.168 -28.952 255.68400000000003 -29.708000000000002Q254.20000000000002 -30.464000000000002 252.464 -30.464000000000002Q251.06400000000002 -30.464000000000002 249.58 -29.876Q248.096 -29.288 246.864 -27.916Q245.632 -26.544 244.904 -24.304000000000002Q244.17600000000002 -22.064 244.17600000000002 -18.704Q244.17600000000002 -14.336 245.40800000000002 -11.648Q246.64000000000001 -8.96 248.824 -7.700000000000001Q251.008 -6.44 253.64000000000001 -6.44Q256.552 -6.44 258.148 -7.700000000000001Q259.744 -8.96 260.41600000000005 -10.864Q261.088 -12.768 261.144 -14.728L268.98400000000004 -13.496Q268.928 -10.472 268.08799999999997 -7.84Q267.248 -5.208 265.428 -3.2760000000000002Q263.608 -1.344 260.64 -0.28Q257.672 0.784 253.416 0.784Z M272.904 0.0V-40.32H281.752V0.0Z M287.632 0.0V-29.568H296.648V0.0ZM292.168 -33.711999999999996Q289.592 -33.711999999999996 288.22 -34.804Q286.848 -35.896 286.848 -37.912Q286.848 -40.04 288.22 -41.132Q289.592 -42.224 292.168 -42.224Q294.8 -42.224 296.172 -41.132Q297.544 -40.04 297.544 -37.967999999999996Q297.544 -35.896 296.172 -34.804Q294.8 -33.711999999999996 292.168 -33.711999999999996Z M316.47200000000004 0.784Q312.66400000000004 0.784 309.75200000000007 -0.28Q306.84000000000003 -1.344 304.88 -3.3320000000000003Q302.92 -5.32 301.884 -8.120000000000001Q300.848 -10.92 300.848 -14.392Q300.848 -17.976 301.884 -20.887999999999998Q302.92 -23.8 304.88 -25.928Q306.84000000000003 -28.056 309.696 -29.204Q312.552 -30.352 316.24800000000005 -30.352Q319.944 -30.352 322.63200000000006 -29.176000000000002Q325.32000000000005 -28.0 327.028 -25.872Q328.73600000000005 -23.744 329.35200000000003 -20.944L321.00800000000004 -18.144000000000002Q320.84000000000003 -19.992 320.112 -21.168Q319.384 -22.344 318.236 -22.876Q317.088 -23.408 315.744 -23.408Q314.34400000000005 -23.408 313.2800000000001 -22.848Q312.21600000000007 -22.288 311.48800000000006 -21.168Q310.76000000000005 -20.048000000000002 310.36800000000005 -18.452Q309.97600000000006 -16.856 309.97600000000006 -14.784Q309.97600000000006 -11.816 310.7320000000001 -9.828Q311.48800000000006 -7.84 312.97200000000004 -6.832Q314.456 -5.824 316.58400000000006 -5.824Q318.76800000000003 -5.824 320.0 -6.720000000000001Q321.232 -7.6160000000000005 321.79200000000003 -8.932Q322.35200000000003 -10.248 322.46400000000006 -11.536L330.30400000000003 -9.8Q330.08000000000004 -7.728 329.21200000000005 -5.795999999999999Q328.34400000000005 -3.864 326.66400000000004 -2.38Q324.98400000000004 -0.896 322.4920000000001 -0.055999999999999994Q320.00000000000006 0.784 316.47200000000004 0.784Z M333.384 0.0V-40.376H342.232V-18.088Q343.85600000000005 -19.264 345.28400000000005 -20.608Q346.71200000000005 -21.952 347.91600000000005 -23.408Q349.12000000000006 -24.864 350.1 -26.404Q351.08000000000004 -27.944 351.80800000000005 -29.568H362.112Q361.384 -27.384 360.096 -25.228Q358.80800000000005 -23.072 356.96000000000004 -21.252000000000002Q355.112 -19.432000000000002 352.564 -18.144000000000002Q350.016 -16.856 346.824 -16.408V-15.4Q350.85600000000005 -16.184 353.46000000000004 -15.428Q356.064 -14.672 357.63200000000006 -12.992Q359.20000000000005 -11.312 360.0400000000001 -9.072Q360.88000000000005 -6.832 361.44000000000005 -4.648L362.61600000000004 0.0H352.81600000000003L352.25600000000003 -2.8000000000000003Q351.696 -5.5440000000000005 350.94000000000005 -7.5040000000000004Q350.184 -9.464 348.784 -10.556000000000001Q347.384 -11.648 344.752 -11.648H342.232V0.0Z" class="lg-click"/></g>
 </svg></a>
   <nav aria-label="Main">
+   <a href="#agenda"><span class="en">Booking</span><span class="es">Agenda</span></a>
    <a href="#services"><span class="en">Services</span><span class="es">Servicios</span></a>
    <a href="#work"><span class="en">Work</span><span class="es">Trabajos</span></a>
-   <a href="#agenda"><span class="en">Booking</span><span class="es">Agenda</span></a>
    <a href="#reviews"><span class="en">Reviews</span><span class="es">Reseñas</span></a>
    <a href="#how"><span class="en">How it works</span><span class="es">Cómo funciona</span></a>
    <a href="#pricing"><span class="en">Pricing</span><span class="es">Precios</span></a>
@@ -706,6 +714,39 @@ h1,h2,h3,p,li,label{overflow-wrap:break-word}
     <div class="in"><b><span class="en">New booking</span><span class="es">Nueva reserva</span></b><span class="en">Saturday, 10:30 am · Haircut + beard</span><span class="es">Sábado, 10:30 am · Corte + barba</span><br><span class="tick">✓ <span class="en">From your website</span><span class="es">Desde tu página web</span></span></div>
    </div>
    <svg class="burst" viewBox="8 4 46 54" aria-hidden="true"><path d="M26 22 L26 50 L33 43.5 L38 53 L43.5 50.5 L38.5 41 L48 41 Z" fill="currentColor" stroke="#15171C" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 15 V9 M20.5 17.5 L16.5 13.5 M19 22 H13" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+  </div>
+ </div>
+</section>
+
+<!-- ===== AGENDA DIGITAL: producto estrella, justo después de la portada ===== -->
+<section class="band ag-band" id="agenda">
+ <div class="wrap ag">
+  <div>
+   <p class="ag-new"><span aria-hidden="true">★</span> <span class="en">Our star product</span><span class="es">Nuestro producto estrella</span></p>
+   <h2><span class="en">SmallClick Booking: your schedule fills up by itself.</span><span class="es">Agenda digital SmallClick: tu agenda se llena sola.</span></h2>
+   <p class="lead"><span class="en">Your own booking page with your logo. Customers book 24/7, confirm with you on WhatsApp, and two appointments can never overlap.</span><span class="es">Tu propia página de citas con tu logo. Tus clientes apartan las 24 horas, te confirman por WhatsApp y dos citas nunca se enciman.</span></p>
+   <ul class="ag-list">
+    <li><span class="en">Templates for barbers, salons, clinics, spas and more</span><span class="es">Plantillas para barberías, estéticas, consultorios, spas y más</span></li>
+    <li><span class="en">Panel with roles: owner, front desk and staff</span><span class="es">Panel con roles: dueño, recepción y empleados</span></li>
+    <li><span class="en">Your logo, your colors, your social media</span><span class="es">Tu logo, tus colores y tus redes sociales</span></li>
+   </ul>
+   <p class="ag-price" id="agPrice" hidden></p>
+   <div class="ctas">
+    <a class="btn primary" href="agenda/"><span class="en">See plans and try it free</span><span class="es">Ver planes y probar gratis</span></a>
+    <a class="btn" id="agWa" href="agenda/#planes" target="_blank" rel="noopener"><span class="en">Ask on WhatsApp</span><span class="es">Preguntar por WhatsApp</span></a>
+   </div>
+  </div>
+  <!-- Teléfono de muestra (HTML/CSS) con fotos de ejemplo detrás -->
+  <div class="ag-visual">
+  <img class="ag-foto a1" src="agenda/img/capas.webp" alt="" width="520" height="781" loading="lazy">
+  <img class="ag-foto a2" src="agenda/img/bob.webp" alt="" width="520" height="781" loading="lazy">
+  <div class="ag-phone" aria-hidden="true">
+   <div class="ag-top"><i>SA</i><b>Salón Aurora</b></div>
+   <p class="ag-h"><span class="en">Pick a time</span><span class="es">Elige la hora</span></p>
+   <div class="ag-days"><span>lun<b>14</b></span><span class="on">mar<b>15</b></span><span>mié<b>16</b></span><span>jue<b>17</b></span></div>
+   <div class="ag-times"><span>10:00</span><span class="off">10:30</span><span class="on">11:00</span><span>11:30</span><span class="off">12:00</span><span>12:30</span></div>
+   <span class="ag-cta"><span class="en">Time held · code K7P2</span><span class="es">Horario apartado · código K7P2</span></span>
+  </div>
   </div>
  </div>
 </section>
@@ -757,33 +798,7 @@ h1,h2,h3,p,li,label{overflow-wrap:break-word}
 </section>
 
 <!-- ===== AGENDA DIGITAL SMALLCLICK: producto de reservas en línea (precios desde config.js → agenda) ===== -->
-<section class="band ag-band" id="agenda">
- <div class="wrap ag">
-  <div>
-   <p class="ag-new"><span class="en">New</span><span class="es">Nuevo</span></p>
-   <h2><span class="en">SmallClick Booking: your schedule, online 24/7.</span><span class="es">Agenda digital SmallClick: tu agenda, en línea 24/7.</span></h2>
-   <p class="lead"><span class="en">Your own booking page. Customers pick a service, a time and who serves them. You see everything from your phone, with no double bookings.</span><span class="es">Tu propia página de citas. Tus clientes eligen servicio, hora y con quién. Tú lo ves todo desde tu celular, sin citas encimadas.</span></p>
-   <ul class="ag-list">
-    <li><span class="en">Ready-made templates for barbers, salons, clinics, spas and more</span><span class="es">Plantillas para barberías, estéticas, consultorios, spas y más</span></li>
-    <li><span class="en">Panel with roles: owner, front desk and staff</span><span class="es">Panel con roles: dueño, recepción y empleados</span></li>
-    <li><span class="en">Your logo, your colors, your social media</span><span class="es">Tu logo, tus colores y tus redes sociales</span></li>
-   </ul>
-   <p class="ag-price" id="agPrice" hidden></p>
-   <div class="ctas">
-    <a class="btn primary" href="agenda/"><span class="en">See SmallClick Booking</span><span class="es">Conocer la Agenda</span></a>
-    <a class="btn" id="agWa" href="agenda/#planes" target="_blank" rel="noopener"><span class="en">Get your booking page</span><span class="es">Pide tu agenda</span></a>
-   </div>
-  </div>
-  <!-- Teléfono de muestra (dibujado con HTML/CSS, sin imágenes) -->
-  <div class="ag-phone" aria-hidden="true">
-   <div class="ag-top"><i>SA</i><b>Salón Aurora</b></div>
-   <p class="ag-h"><span class="en">Pick a time</span><span class="es">Elige la hora</span></p>
-   <div class="ag-days"><span>lun<b>14</b></span><span class="on">mar<b>15</b></span><span>mié<b>16</b></span><span>jue<b>17</b></span></div>
-   <div class="ag-times"><span>10:00</span><span class="off">10:30</span><span class="on">11:00</span><span>11:30</span><span class="off">12:00</span><span>12:30</span></div>
-   <span class="ag-cta"><span class="en">Book</span><span class="es">Reservar</span></span>
-  </div>
- </div>
-</section>
+
 
 <!-- ===== RESEÑAS: el contenido viene de config.js → reviews (se oculta sola si no hay reseñas) ===== -->
 <section class="band" id="reviews" hidden>
@@ -1017,7 +1032,7 @@ h1,h2,h3,p,li,label{overflow-wrap:break-word}
 </dialog>
 
 <!-- Cada vez que edites config.js, sube el número (?v=3, ?v=4…) para que los navegadores bajen la versión nueva -->
-<script src="config.js?v=10"></script>
+<script src="config.js?v=11"></script>
 <script>
 {
 const CONFIG = window.SC_CONFIG || {
@@ -1677,15 +1692,16 @@ function renderServices() {
 /* ---------- Agenda digital: precio "desde" y botón "Pide tu agenda" (config.js → agenda) ---------- */
 function renderAgenda() {
   const ag = CONFIG.agenda; if (!ag) return;
-  const es = L() === 'es', p = (ag.prices || {})[cur];
+  const es = L() === 'es', p = (ag.prices || {})[cur], trial = Number(ag.trialDays) || 0;
   const el = $('#agPrice');
   if (el && p && p.basico) {
-    el.innerHTML = `${es ? 'Desde' : 'From'} ${esc(money(p.basico, cur))} ${cur} <small>${es ? '/ mes' : '/ month'}</small>`;
+    el.innerHTML = `${es ? 'Desde' : 'From'} ${esc(money(p.basico, cur))} ${cur} ${es ? 'al mes' : 'a month'}` +
+      (trial ? `<small>${es ? `Pruébala ${trial} días gratis` : `Try it free for ${trial} days`}</small>` : '');
     el.hidden = false;
   }
   const wa = $('#agWa');
   if (wa && waNum) {
-    wa.href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(es ? 'Hola SmallClick, quiero mi Agenda digital para mi negocio.' : 'Hi SmallClick, I want a booking page for my business.');
+    wa.href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(es ? 'Hola SmallClick, quiero saber más de la Agenda digital para mi negocio.' : 'Hi SmallClick, I want to know more about the booking page for my business.');
   }
 }
 
