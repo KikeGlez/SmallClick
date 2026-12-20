@@ -103,16 +103,6 @@
     $('#extras').innerHTML = logo ? `<div class="extra"><div><b>${es ? '¿No tienes logo? Te lo diseñamos' : 'No logo? We design it'}</b><p>${es ? 'Listo para tu agenda y tus redes.' : 'Ready for your booking page and social media.'} ${esc(money(logo, cur))} ${cur} ${es ? 'pago único' : 'one time'}.</p></div>
         <a class="btn" target="_blank" rel="noopener" href="${esc(waLink('Hola SmallClick, quiero que me diseñen un logo.', 'Hi SmallClick, I want you to design my logo.'))}">${es ? 'Quiero mi logo' : 'Get my logo'}</a></div>` : ''
 
-    // Tarjeta digital: precio mensual, regalo en Premium y links
-    const TJ = AG.tarjeta || {}
-    if (TJ[cur] != null) {
-      $('#tarjetaPrecio').innerHTML = `<b>${esc(money(TJ[cur], cur))}</b> <small>${cur} ${mes}</small>
-        <span class="regalo">${es ? 'Gratis en el plan Premium de la agenda' : 'Free with the Premium booking plan'}</span>`
-      if (waNum) $('#tarjetaQuiero').href = waLink('Hola SmallClick, quiero mi Tarjeta digital.', 'Hi SmallClick, I want my digital business card.')
-      else $('#tarjetaQuiero').href = '#planes'
-      $('#tarjetaMuestras').href = TJ.muestras || '#tarjeta'
-    } else $('#tarjeta').hidden = true
-
     // Botones "Prueba gratis" → WhatsApp con mensaje listo (si no hay número, bajan a los planes)
     $$('[data-wa=agenda]').forEach((a) => {
       if (!waNum) return
@@ -141,6 +131,8 @@
     $$('.hero-band, #planes, .final').forEach((x) => io.observe(x))
   }
 
+  // Pestañas de productos: en celular, centra la de la página actual para que siempre se vea.
+  { const t = document.querySelector('.productos [aria-current="page"]'); if (t) { const c = t.parentElement; c.scrollLeft = t.offsetLeft - (c.clientWidth - t.offsetWidth) / 2 } }
   // Demo y panel
   if (AG.demoUrl) { const d = $('#demo'); d.href = AG.demoUrl; d.hidden = false }
   $('#panelLink').href = (AG.appUrl || 'https://agenda.smallclick.com.mx') + '/entrar/'

@@ -288,3 +288,21 @@ h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em
   .tarjeta-estilos img { border-color: #2E3139; }
   .tarjeta-lista li::before { background: #2E3139; }
 }
+
+/* ---------- Página de la tarjeta digital (/tarjeta/) ---------- */
+.tarjeta-band.hero-band h1 { font-size: clamp(42px, 6vw, 72px); line-height: 1; }
+.tarjeta-band.hero-band h1 em { font-style: normal; color: var(--click-fuerte, #C2361A); }
+.tj-sub { margin: 12px 0 0; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: 14px; }
+.tj-galeria { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tj-galeria a { display: grid; gap: 6px; justify-items: center; text-align: center; color: inherit; text-decoration: none; }
+.tj-galeria img { width: 100%; height: auto; border-radius: 22px; border: 4px solid #2E3139; box-shadow: 0 26px 44px -26px rgba(0, 0, 0, .7);
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.tj-galeria a:hover img, .tj-galeria a:focus-visible img { transform: translateY(-6px) rotate(-1deg); }
+.tj-galeria b { font-size: 18px; } .tj-galeria span { font-size: 14px; opacity: .85; }
+@media (max-width: 760px) { .tj-galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tj-precio-caja { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 900px) { .tj-precio-caja { grid-template-columns: 1fr 1fr; } }
+.tj-plan { display: grid; gap: 14px; justify-items: start; padding: 26px; border-radius: 24px; border: 2px solid currentColor; }
+.tj-plan .tarjeta-precio b { font-size: 52px; }
+.tj-premium { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .tj-galeria img { transition: none; } }
