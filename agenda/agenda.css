@@ -263,3 +263,28 @@ h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em
 .ar-op .btn:not(.primary) { border-color: var(--crema-fija); color: var(--crema-fija); }
 .barra-movil { background: var(--tinta-fija); color: var(--crema-fija); border: 1px solid #2E3139; }
 .tabla-cmp { border-color: light-dark(#15171C, #2E3139); }
+
+/* ---------- Tarjeta digital (producto nuevo) ---------- */
+.tarjeta-band { overflow: hidden; }
+.tarjeta-wrap { display: grid; gap: 34px; align-items: center; }
+@media (min-width: 980px) { .tarjeta-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } }
+.tarjeta-txt h2 em { font-style: normal; color: var(--click-fuerte, #C2361A); }
+.tarjeta-lista { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 10px; }
+.tarjeta-lista li { position: relative; padding-left: 30px; }
+.tarjeta-lista li::before { content: '✓'; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  background: #15171C; color: #FFC53D; font-weight: 800; font-size: 13px; }
+.tarjeta-precio { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 6px 0 4px; }
+.tarjeta-precio b { font: 800 40px/1 var(--display); }
+.tarjeta-precio .regalo { flex-basis: 100%; font-weight: 700; color: #0F7A64; }
+.tarjeta-estilos { list-style: none; margin: 0; padding: 10px 0 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.tarjeta-estilos li { display: grid; gap: 8px; justify-items: center; font-weight: 700; font-size: 14px; animation: flotaTarjeta 6s ease-in-out infinite; }
+.tarjeta-estilos li:nth-child(even) { margin-top: 34px; animation-delay: -3s; }
+.tarjeta-estilos img { width: 100%; height: auto; border-radius: 22px; border: 4px solid #15171C; box-shadow: 0 26px 44px -26px rgba(0, 0, 0, .55); background: #15171C; }
+@keyframes flotaTarjeta { 50% { transform: translateY(-8px); } }
+@media (max-width: 620px) { .tarjeta-estilos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .tarjeta-estilos li { animation: none; } }
+@media (prefers-color-scheme: dark) {
+  .tarjeta-precio .regalo { color: #3DCCA9; }
+  .tarjeta-estilos img { border-color: #2E3139; }
+  .tarjeta-lista li::before { background: #2E3139; }
+}

@@ -60,7 +60,7 @@ window.SC_CONFIG = {
   email: "",
 
   // 8b) Servicios: tarjetas de la sección "Todo lo que tu marca necesita".
-  //     icon: web, calendar, brand, motion, social, cube, megaphone (o déjalo vacío).
+  //     icon: web, calendar, card, brand, motion, social, cube, megaphone (o déjalo vacío).
   //     link: a dónde lleva el botón ("#pricing", "#work"…). Vacío = abre el formulario de cotización.
   //     fromPrice: "landing" muestra "Desde $499" con el precio de la sección 3.
   services: [
@@ -69,6 +69,11 @@ window.SC_CONFIG = {
       text_en: "Your own booking page: customers book 24/7, no double bookings, and you see it all from your phone. 14 days free.",
       text_es: "Tu propia página de citas: tus clientes apartan 24/7, sin citas encimadas, y tú lo ves todo desde tu celular. 14 días gratis.",
       cta_en: "See SmallClick Booking", cta_es: "Ver Agenda digital" },
+    { icon: "card", link: "agenda/#tarjeta",
+      title_en: "Digital business card", title_es: "Tarjeta digital",
+      text_en: "Your business in one link: contact, social media, services, photos and your QR code. 4 styles. $49 MXN a month, free with Premium.",
+      text_es: "Tu negocio en un solo link: contacto, redes, servicios, fotos y tu código QR. 4 estilos. $49 al mes, gratis en Premium.",
+      cta_en: "See the 4 styles", cta_es: "Ver los 4 estilos" },
     { icon: "web", fromPrice: "landing", link: "#pricing",
       title_en: "Websites and landing pages", title_es: "Páginas web y landing pages",
       text_en: "Ready in days, in English and Spanish, built so customers call you, book and buy.",
@@ -104,7 +109,7 @@ window.SC_CONFIG = {
   //     trialDays = días de prueba gratis de cada negocio nuevo (0 = no se anuncia).
   agenda: {
     appUrl: "https://agenda.smallclick.com.mx",
-    demoUrl: "",
+    demoUrl: "https://agenda.smallclick.com.mx/muestra",   // las 16 páginas de muestra
     trialDays: 14,
     prices: {                                    // mensual
       USD: { basico: 6, pro: 8, premium: 12 },
@@ -118,6 +123,8 @@ window.SC_CONFIG = {
       MXN: { basico: 499, pro: 599, premium: 799 }
     },
     logo:  { USD: 89, MXN: 1490 },               // diseño de logo (pago único)
+    // Tarjeta digital (mensual). Gratis en Premium. muestras = página con los 4 estilos.
+    tarjeta: { USD: 3, MXN: 49, muestras: "https://agenda.smallclick.com.mx/t" },
     limits: {
       basico:  { staff: 1, users: 2 },
       pro:     { staff: 5, users: 8 },

@@ -64,7 +64,7 @@
       const l = lim[pl.k] || {}
       const personas = l.staff == null ? (es ? 'Personas que atienden: sin límite' : 'Unlimited staff schedules') : es ? `${l.staff} ${l.staff === 1 ? 'persona que atiende' : 'personas que atienden'}` : `${l.staff} staff ${l.staff === 1 ? 'schedule' : 'schedules'}`
       const cuentas = l.users == null ? (es ? 'Cuentas con acceso: sin límite' : 'Unlimited panel accounts') : es ? `${l.users} cuentas con acceso al panel` : `${l.users} panel accounts`
-      const extra = { basico: es ? 'Soporte por WhatsApp' : 'WhatsApp support', pro: es ? 'Roles: recepción y empleados' : 'Roles: front desk and staff', premium: es ? 'Soporte prioritario por WhatsApp' : 'Priority WhatsApp support' }[pl.k]
+      const extra = { basico: es ? 'Soporte por WhatsApp' : 'WhatsApp support', pro: es ? 'Roles: recepción y empleados' : 'Roles: front desk and staff', premium: es ? 'Tarjeta digital incluida · soporte prioritario' : 'Digital card included · priority support' }[pl.k]
       const precio = p[pl.k]
       return `<article class="plan ${pl.hot ? 'hot' : ''}" aria-labelledby="pl-${pl.k}">
         ${pl.hot ? `<span class="tag">${es ? 'El más elegido' : 'Most popular'}</span>` : ''}
@@ -102,6 +102,16 @@
     const logo = (AG.logo || {})[cur]
     $('#extras').innerHTML = logo ? `<div class="extra"><div><b>${es ? '¿No tienes logo? Te lo diseñamos' : 'No logo? We design it'}</b><p>${es ? 'Listo para tu agenda y tus redes.' : 'Ready for your booking page and social media.'} ${esc(money(logo, cur))} ${cur} ${es ? 'pago único' : 'one time'}.</p></div>
         <a class="btn" target="_blank" rel="noopener" href="${esc(waLink('Hola SmallClick, quiero que me diseñen un logo.', 'Hi SmallClick, I want you to design my logo.'))}">${es ? 'Quiero mi logo' : 'Get my logo'}</a></div>` : ''
+
+    // Tarjeta digital: precio mensual, regalo en Premium y links
+    const TJ = AG.tarjeta || {}
+    if (TJ[cur] != null) {
+      $('#tarjetaPrecio').innerHTML = `<b>${esc(money(TJ[cur], cur))}</b> <small>${cur} ${mes}</small>
+        <span class="regalo">${es ? 'Gratis en el plan Premium de la agenda' : 'Free with the Premium booking plan'}</span>`
+      if (waNum) $('#tarjetaQuiero').href = waLink('Hola SmallClick, quiero mi Tarjeta digital.', 'Hi SmallClick, I want my digital business card.')
+      else $('#tarjetaQuiero').href = '#planes'
+      $('#tarjetaMuestras').href = TJ.muestras || '#tarjeta'
+    } else $('#tarjeta').hidden = true
 
     // Botones "Prueba gratis" → WhatsApp con mensaje listo (si no hay número, bajan a los planes)
     $$('[data-wa=agenda]').forEach((a) => {
