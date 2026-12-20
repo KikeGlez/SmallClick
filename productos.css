@@ -22,3 +22,8 @@
 @media (prefers-reduced-motion: reduce) { .productos a { transition: none; } }
 /* En celular los menús de sección se esconden; las pestañas de productos se quedan siempre visibles. */
 header nav.productos { display: block !important; width: 100%; }
+/* En celular: un desvanecido a la derecha avisa que hay más pestañas al deslizar.
+   El espacio extra al final deja que la última pestaña salga completa del desvanecido. */
+@media (max-width: 700px) {
+  .productos-in { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); padding-right: 64px; }
+}

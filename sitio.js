@@ -631,7 +631,7 @@ function closeMenu(focusBtn) {
   menuBtn.setAttribute('aria-expanded', 'false');
   menuBtn.setAttribute('aria-label', L() === 'es' ? 'Abrir menú' : 'Open menu');
   setTimeout(() => { menu.hidden = true; }, reduce ? 0 : 250);
-  if (focusBtn) menuBtn.focus();
+  if (focusBtn) menuBtn.focus({ preventScroll: true });   // sin brincar al inicio de la página
 }
 menuBtn.addEventListener('click', () => (menu.hidden ? openMenu() : closeMenu(true)));
 menu.addEventListener('click', (e) => { if (e.target.closest('a, [data-quote]')) closeMenu(); }); // al elegir algo, se cierra
