@@ -6,8 +6,13 @@
    ===================================================================== */
 window.SC_CONFIG = {
 
-  // 1) URL de tu Google Apps Script (termina en /exec). Guarda leads y envía cupones.
-  leadEndpoint: "",
+  // 1) Dónde llegan las cotizaciones y cupones: a tu base de Supabase (los ves en tu
+  //    panel de administrador, sección "Prospectos"). La llave es la PÚBLICA (publishable):
+  //    puede estar aquí sin riesgo. La llave secreta NUNCA va en este archivo.
+  leads: {
+    url: "https://fjwokstmbfkfoxpqpvwg.supabase.co/rest/v1/rpc/nuevo_prospecto",
+    llavePublica: "sb_publishable_l4Pd6kCdOIMQGiJ9cZGMQA_UeealkHc"
+  },
 
   // 2) Enlaces de pago de Stripe (https://buy.stripe.com/...). Vacío = el botón lleva al formulario.
   //    landingCare / siteCare = enlace del paquete YA con el descuento de la promo Care (sección 3b).

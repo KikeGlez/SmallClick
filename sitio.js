@@ -504,10 +504,17 @@ function tick() {
 const timer = setInterval(tick, 1000);
 
 /* ---------- lead sending ---------- */
+// Los datos se revisan otra vez en el servidor (función nuevo_prospecto de Supabase),
+// que además pone límites contra spam. Si algo falla, se lanza un error y el formulario avisa.
 async function sendLead(fields) {
-  const data = new URLSearchParams({ ...fields, lang: L(), currency: cur, page: location.href.split('#')[0] });
-  if (!CONFIG.leadEndpoint) return 'demo';
-  await fetch(CONFIG.leadEndpoint, { method: 'POST', mode: 'no-cors', body: data });
+  const cfg = CONFIG.leads || {};
+  if (!cfg.url) return 'demo';
+  const r = await fetch(cfg.url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: cfg.llavePublica },
+    body: JSON.stringify({ p: { ...fields, lang: L(), currency: cur, page: location.href.split('#')[0] } }),
+  });
+  if (!r.ok) throw new Error('lead ' + r.status);
   store.set('sc-lead', '1');
   return 'ok';
 }
