@@ -155,7 +155,7 @@ window.SC_CONFIG = {
       result_es: "",
       quote_en: "They really listened to what I wanted and turned my vision into an awesome website.",
       quote_es: "De verdad escucharon lo que yo quería y convirtieron mi visión en una página increíble.",
-      quote_by: "" // opcional: quién lo dijo, ej. "Víctor, owner"
+      quote_by: "" // opcional: quién lo dijo (con su permiso), ej. "Dueño del negocio"
     },
     {
       name: "Rijcell",

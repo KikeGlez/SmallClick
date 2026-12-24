@@ -52,7 +52,7 @@ const CONFIG = window.SC_CONFIG || {
       built_es: ["Sitio bilingüe, español e inglés", "Cotizador instantáneo por invitados y ciudad", "Reservas por WhatsApp, mensaje, correo o teléfono", "Reseñas reales de Yelp y menú completo"],
       result_en: "",                        // ej. "40 quote requests in the first month" (solo datos reales)
       result_es: "",
-      quote_en: "", quote_es: "", quote_by: "" // frase real del cliente, ej. quote_by: "Víctor, owner"
+      quote_en: "", quote_es: "", quote_by: "" // frase real del cliente; quote_by con su permiso, ej. "Dueño del negocio"
     },
     {
       name: "Enzymatic Games",
