@@ -76,9 +76,9 @@ window.SC_CONFIG = {
       cta_en: "See SmallClick Booking", cta_es: "Ver Agenda digital" },
     { icon: "card", link: "tarjeta/",
       title_en: "Digital business card", title_es: "Tarjeta digital",
-      text_en: "Your business in one link: contact, social media, services, photos and your QR code. 4 styles. $49 MXN a month, free with Premium.",
-      text_es: "Tu negocio en un solo link: contacto, redes, servicios, fotos y tu código QR. 4 estilos. $49 al mes, gratis en Premium.",
-      cta_en: "See the 4 styles", cta_es: "Ver los 4 estilos" },
+      text_en: "Your business in one link: contact, social media, services, photos and your QR code. 8 styles. $49 MXN a month, free with Premium.",
+      text_es: "Tu negocio en un solo link: contacto, redes, servicios, fotos y tu código QR. 8 estilos. $49 al mes, gratis en Premium.",
+      cta_en: "See the 8 styles", cta_es: "Ver los 8 estilos" },
     { icon: "web", fromPrice: "landing", link: "web/#pricing",
       title_en: "Websites and landing pages", title_es: "Páginas web y landing pages",
       text_en: "Ready in days, in English and Spanish, built so customers call you, book and buy.",
@@ -128,7 +128,7 @@ window.SC_CONFIG = {
       MXN: { basico: 499, pro: 599, premium: 799 }
     },
     logo:  { USD: 89, MXN: 1490 },               // diseño de logo (pago único)
-    // Tarjeta digital (mensual). Gratis en Premium. muestras = página con los 4 estilos.
+    // Tarjeta digital (mensual). Gratis en Premium. muestras = página con los 8 estilos.
     tarjeta: { USD: 3, MXN: 49, muestras: "https://agenda.smallclick.com.mx/t" },
     limits: {
       basico:  { staff: 1, users: 2 },
