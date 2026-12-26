@@ -40,7 +40,7 @@
   const waLink = (msgEs, msgEn) => 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(L() === 'es' ? msgEs : msgEn)
 
   function render() {
-    const es = L() === 'es', p = (AG.prices || {})[cur] || {}
+    const es = L() === 'es', p = (AG.prices || {})[cur] || {}, anual = (AG.annual || {})[cur] || {}
     const lim = AG.limits || {}
     const mes = es ? '/ mes' : '/ month'
     const dia = (n) => money(n / 30, cur, 2) + (es ? ' al día' : ' a day')
@@ -72,6 +72,7 @@
         <p class="why">${esc(es ? pl.why_es : pl.why_en)}</p>
         <div class="price">${precio != null ? esc(money(precio, cur)) : '—'} <small>${cur} ${mes}</small></div>
         ${precio ? `<p class="dia">${es ? 'Equivale a' : 'That is'} ${esc(dia(precio))}</p>` : ''}
+        ${anual[pl.k] ? `<p class="anual">${es ? 'o' : 'or'} <b>${esc(money(anual[pl.k], cur))}</b> ${es ? 'al año · 2 meses gratis' : 'a year · 2 months free'}</p>` : ''}
         <ul>${[personas, cuentas, extra].map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
         <a class="btn ${pl.hot ? 'primary' : ''}" target="_blank" rel="noopener" href="${esc(waLink(`Hola SmallClick, quiero probar la Agenda digital, plan ${pl.es}.`, `Hi SmallClick, I want to try the booking page, ${pl.en} plan.`))}">${prueba ? (es ? 'Probar gratis' : 'Try it free') : (es ? `Quiero ${esc(pl.es)}` : `Get ${esc(pl.en)}`)}</a>
       </article>`

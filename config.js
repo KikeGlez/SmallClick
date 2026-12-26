@@ -76,8 +76,8 @@ window.SC_CONFIG = {
       cta_en: "See SmallClick Booking", cta_es: "Ver Agenda digital" },
     { icon: "card", link: "tarjeta/",
       title_en: "Digital business card", title_es: "Tarjeta digital",
-      text_en: "Your business in one link: contact, social media, services, photos and your QR code. 8 styles. $49 MXN a month, free with Premium.",
-      text_es: "Tu negocio en un solo link: contacto, redes, servicios, fotos y tu código QR. 8 estilos. $49 al mes, gratis en Premium.",
+      text_en: "Your business in one link: contact, social media, services, photos and your QR code. 8 styles. $29 MXN a month, free with Premium.",
+      text_es: "Tu negocio en un solo link: contacto, redes, servicios, fotos y tu código QR. 8 estilos. $29 al mes, gratis en Premium.",
       cta_en: "See the 8 styles", cta_es: "Ver los 8 estilos" },
     { icon: "web", fromPrice: "landing", link: "web/#pricing",
       title_en: "Websites and landing pages", title_es: "Páginas web y landing pages",
@@ -110,26 +110,32 @@ window.SC_CONFIG = {
   // 8c) AGENDA DIGITAL SMALLCLICK · servicio principal (página agenda/ y sección "Agenda" del inicio)
   //     appUrl  = donde vive la app.  demoUrl = página de un negocio de ejemplo (vacío = sin botón de demo).
   //     ⚠️ Precios y límites deben coincidir con la tabla plan_limits de Supabase
-  //        (precio_centavos: 9900 = $99). Ahí es donde se cobra de verdad.
+  //        (precio_centavos: 5900 = $59). Ahí es donde se cobra de verdad.
   //     trialDays = días de prueba gratis de cada negocio nuevo (0 = no se anuncia).
   agenda: {
     appUrl: "https://agenda.smallclick.com.mx",
     demoUrl: "https://agenda.smallclick.com.mx/muestra",   // las 16 páginas de muestra
     trialDays: 14,
     prices: {                                    // mensual
-      USD: { basico: 6, pro: 8, premium: 12 },
-      MXN: { basico: 99, pro: 129, premium: 209 }
+      USD: { basico: 4, pro: 6, premium: 8 },
+      MXN: { basico: 59, pro: 99, premium: 129 }
+    },
+    // Pago anual = 2 meses gratis (se cobra con los Enlaces de pago anuales de Stripe). null = no se muestra.
+    annual: {
+      USD: { basico: 40, pro: 60, premium: 80 },
+      MXN: { basico: 590, pro: 990, premium: 1290 }
     },
     // Paquete Arranque (pago único): te la dejamos lista + los primeros meses del plan.
     // Se registra en tu panel de admin con "Registrar pago" (3 meses y el monto). null = no se muestra.
     arranque: {
       months: 3,
-      USD: { basico: 27, pro: 33, premium: 44 },
-      MXN: { basico: 499, pro: 599, premium: 799 }
+      USD: { basico: 21, pro: 27, premium: 33 },
+      MXN: { basico: 379, pro: 499, premium: 599 }
     },
     logo:  { USD: 89, MXN: 1490 },               // diseño de logo (pago único)
     // Tarjeta digital (mensual). Gratis en Premium. muestras = página con los 8 estilos.
-    tarjeta: { USD: 3, MXN: 49, muestras: "https://agenda.smallclick.com.mx/t" },
+    // anual = 2 meses gratis.
+    tarjeta: { USD: 2, MXN: 29, anual: { USD: 20, MXN: 290 }, muestras: "https://agenda.smallclick.com.mx/t" },
     limits: {
       basico:  { staff: 1, users: 2 },
       pro:     { staff: 5, users: 8 },

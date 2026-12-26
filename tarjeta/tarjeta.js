@@ -1,7 +1,7 @@
 /* =====================================================================
    TARJETA DIGITAL SMALLCLICK · lógica de la página de venta
    - Idioma (EN/ES) y moneda (USD/MXN), recordados igual que en el resto del sitio.
-   - Precio mensual desde config.js → agenda.tarjeta (y "gratis en Premium").
+   - Precio mensual y anual desde config.js → agenda.tarjeta (y "gratis en Premium").
    - Botones "Quiero mi tarjeta" que abren WhatsApp con el mensaje listo.
      El número nunca se muestra como texto en la página.
    - Barra fija en celular que aparece al pasar la portada.
@@ -23,9 +23,10 @@
     ? 'Hola SmallClick, quiero mi Tarjeta digital.' : 'Hi SmallClick, I want my digital business card.')
 
   function render() {
-    const es = L() === 'es', precio = TJ[cur], mes = es ? '/ mes' : '/ month'
+    const es = L() === 'es', precio = TJ[cur], anual = (TJ.anual || {})[cur], mes = es ? '/ mes' : '/ month'
     if (precio != null) {
       const html = `<b>${esc(money(precio, cur))}</b> <small>${cur} ${mes}</small>
+        ${anual ? `<span class="anual">${es ? 'o' : 'or'} ${esc(money(anual, cur))} ${es ? 'al año · 2 meses gratis' : 'a year · 2 months free'}</span>` : ''}
         <span class="regalo">${es ? 'Gratis en el plan Premium de la agenda' : 'Free with the Premium booking plan'}</span>`
       $$('#tarjetaPrecio, #precioGrande').forEach((x) => { x.innerHTML = html })
       $('#barraPrecio').innerHTML = `<b>${esc(money(precio, cur))}</b> <small>${cur} ${mes}</small>`
