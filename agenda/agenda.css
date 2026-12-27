@@ -308,3 +308,4 @@ h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em
 .tj-plan .tarjeta-precio b { font-size: 52px; }
 .tj-premium { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .tj-galeria img { transition: none; } }
+.anual a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

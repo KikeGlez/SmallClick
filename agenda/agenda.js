@@ -2,7 +2,7 @@
    AGENDA DIGITAL SMALLCLICK · lógica de la página de venta
    - Idioma (EN/ES) y moneda (USD/MXN), recordados igual que en el inicio.
    - Planes, "por día", prueba gratis y extras con los datos de config.js → agenda.
-   - Botones "Prueba gratis" que abren WhatsApp con el mensaje listo.
+   - Botones de cada plan: al registro con pago (o WhatsApp si registro está apagado).
      El número nunca se muestra como texto en la página.
    - Barra fija en celular que aparece al pasar la portada.
    ===================================================================== */
@@ -37,6 +37,8 @@
     { k: 'premium', en: 'Premium', es: 'Premium', why_en: 'For big teams with several chairs or rooms.', why_es: 'Para equipos grandes con varias sillas o consultorios.' },
   ]
 
+  // Registro autónomo en la app: /registro/?plan=pro (&ciclo=anio)
+  const registro = (plan, ciclo) => `${AG.appUrl}/registro/?plan=${plan}${ciclo ? '&ciclo=' + ciclo : ''}`
   const waLink = (msgEs, msgEn) => 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(L() === 'es' ? msgEs : msgEn)
 
   function render() {
@@ -44,7 +46,7 @@
     const lim = AG.limits || {}
     const mes = es ? '/ mes' : '/ month'
     const dia = (n) => money(n / 30, cur, 2) + (es ? ' al día' : ' a day')
-    const prueba = TRIAL ? (es ? `${TRIAL} días gratis, sin tarjeta` : `${TRIAL} days free, no card needed`) : ''
+    const prueba = TRIAL ? (es ? `${TRIAL} días gratis, cancela cuando quieras` : `${TRIAL} days free, cancel anytime`) : ''
 
     // Giros
     $('#giros').innerHTML = GIROS.map(([gEs, gEn, col]) => `<li><i style="background:${col}" aria-hidden="true"></i>${esc(es ? gEs : gEn)}</li>`).join('')
@@ -72,9 +74,11 @@
         <p class="why">${esc(es ? pl.why_es : pl.why_en)}</p>
         <div class="price">${precio != null ? esc(money(precio, cur)) : '—'} <small>${cur} ${mes}</small></div>
         ${precio ? `<p class="dia">${es ? 'Equivale a' : 'That is'} ${esc(dia(precio))}</p>` : ''}
-        ${anual[pl.k] ? `<p class="anual">${es ? 'o' : 'or'} <b>${esc(money(anual[pl.k], cur))}</b> ${es ? 'al año · 2 meses gratis' : 'a year · 2 months free'}</p>` : ''}
+        ${anual[pl.k] ? `<p class="anual">${es ? 'o' : 'or'} ${AG.registro ? `<a href="${esc(registro(pl.k, 'anio'))}">` : ''}<b>${esc(money(anual[pl.k], cur))}</b> ${es ? 'al año · 2 meses gratis' : 'a year · 2 months free'}${AG.registro ? '</a>' : ''}</p>` : ''}
         <ul>${[personas, cuentas, extra].map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-        <a class="btn ${pl.hot ? 'primary' : ''}" target="_blank" rel="noopener" href="${esc(waLink(`Hola SmallClick, quiero probar la Agenda digital, plan ${pl.es}.`, `Hi SmallClick, I want to try the booking page, ${pl.en} plan.`))}">${prueba ? (es ? 'Probar gratis' : 'Try it free') : (es ? `Quiero ${esc(pl.es)}` : `Get ${esc(pl.en)}`)}</a>
+        ${AG.registro
+          ? `<a class="btn ${pl.hot ? 'primary' : ''}" href="${esc(registro(pl.k))}">`
+          : `<a class="btn ${pl.hot ? 'primary' : ''}" target="_blank" rel="noopener" href="${esc(waLink(`Hola SmallClick, quiero probar la Agenda digital, plan ${pl.es}.`, `Hi SmallClick, I want to try the booking page, ${pl.en} plan.`))}">`}${prueba ? (AG.registro ? (es ? 'Empezar gratis' : 'Start free') : (es ? 'Probar gratis' : 'Try it free')) : (es ? `Quiero ${esc(pl.es)}` : `Get ${esc(pl.en)}`)}</a>
       </article>`
     }).join('')
 
@@ -106,7 +110,7 @@
 
     // Botones "Prueba gratis" → WhatsApp con mensaje listo (si no hay número, bajan a los planes)
     $$('[data-wa=agenda]').forEach((a) => {
-      if (!waNum) return
+      if (AG.registro || !waNum) return   // con registro: bajan a los planes para elegir
       a.href = waLink('Hola SmallClick, quiero probar la Agenda digital para mi negocio.', 'Hi SmallClick, I want to try the booking page for my business.')
       a.target = '_blank'; a.rel = 'noopener'
     })

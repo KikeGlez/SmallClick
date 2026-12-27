@@ -71,8 +71,8 @@ window.SC_CONFIG = {
   services: [
     { icon: "calendar", link: "agenda/",
       title_en: "Online booking", title_es: "Agenda digital",
-      text_en: "Your own booking page: customers book 24/7, no double bookings, and you see it all from your phone. 14 days free.",
-      text_es: "Tu propia página de citas: tus clientes apartan 24/7, sin citas encimadas, y tú lo ves todo desde tu celular. 14 días gratis.",
+      text_en: "Your own booking page: customers book 24/7, no double bookings, and you see it all from your phone. From $4 a month.",
+      text_es: "Tu propia página de citas: tus clientes apartan 24/7, sin citas encimadas, y tú lo ves todo desde tu celular. Desde $59 al mes.",
       cta_en: "See SmallClick Booking", cta_es: "Ver Agenda digital" },
     { icon: "card", link: "tarjeta/",
       title_en: "Digital business card", title_es: "Tarjeta digital",
@@ -114,8 +114,11 @@ window.SC_CONFIG = {
   //     trialDays = días de prueba gratis de cada negocio nuevo (0 = no se anuncia).
   agenda: {
     appUrl: "https://agenda.smallclick.com.mx",
+    // registro: true = los botones llevan al registro autónomo (elige plan → paga en Stripe → su página se crea sola).
+    //           false = los botones abren WhatsApp como antes.
+    registro: true,
     demoUrl: "https://agenda.smallclick.com.mx/muestra",   // las 16 páginas de muestra
-    trialDays: 14,
+    trialDays: 0,                                // hoy se paga desde el primer día (registro con pago en Stripe)
     prices: {                                    // mensual
       USD: { basico: 4, pro: 6, premium: 8 },
       MXN: { basico: 59, pro: 99, premium: 129 }

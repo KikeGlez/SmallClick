@@ -2,7 +2,7 @@
    TARJETA DIGITAL SMALLCLICK · lógica de la página de venta
    - Idioma (EN/ES) y moneda (USD/MXN), recordados igual que en el resto del sitio.
    - Precio mensual y anual desde config.js → agenda.tarjeta (y "gratis en Premium").
-   - Botones "Quiero mi tarjeta" que abren WhatsApp con el mensaje listo.
+   - Botones "Quiero mi tarjeta": al registro autónomo (o WhatsApp si registro está apagado).
      El número nunca se muestra como texto en la página.
    - Barra fija en celular que aparece al pasar la portada.
    ===================================================================== */
@@ -33,6 +33,8 @@
     }
     // Quiero mi tarjeta → WhatsApp con mensaje listo (sin número: baja al precio)
     $$('#tarjetaQuiero, #tjQuiero2, #tjQuiero3, [data-wa=tarjeta]').forEach((a) => {
+      // Registro autónomo: elige y paga en la app, su tarjeta se crea sola.
+      if ((C.agenda || {}).registro) { a.href = `${C.agenda.appUrl}/registro/?producto=tarjeta`; a.removeAttribute('target'); return }
       if (waNum) { a.href = waLink(); a.target = '_blank'; a.rel = 'noopener' } else { a.href = '#precio'; a.removeAttribute('target') }
     })
     const m = $('#tarjetaMuestras'); if (m) m.href = TJ.muestras || '#estilos'
