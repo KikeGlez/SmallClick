@@ -656,3 +656,15 @@ h1,h2,h3,p,li,label{overflow-wrap:break-word}
 /* Con la ventana de cotizar abierta, la página de fondo no se mueve. */
 html:has(dialog[open]){overflow:hidden}
 dialog{overscroll-behavior:contain}
+
+/* Celular: la portada se compacta para que la agenda de muestra se asome en la primera pantalla */
+@media(max-width:620px){
+  .ag-portada{padding-top:26px}
+  .ag-portada .ag{gap:18px}
+  .ag-portada .ag-new{margin-bottom:12px}
+  .ag-portada .ag-sub,.ag-portada .ag-list,.ag-portada #agWa{display:none}
+  .ag-portada .lead{font-size:17px;line-height:1.45;margin:12px 0 14px}
+  .ag-portada .ag-price{margin-bottom:14px}
+  .ag-portada .ctas{margin-top:0;gap:10px;flex-wrap:nowrap}
+  .ag-portada .ctas .btn{flex:1 1 0;min-width:0;padding:6px 12px;line-height:1.15;text-align:center;white-space:normal;text-wrap:balance}
+}

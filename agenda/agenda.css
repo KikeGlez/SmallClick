@@ -309,3 +309,25 @@ h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em
 .tj-premium { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .tj-galeria img { transition: none; } }
 .anual a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Dudas por WhatsApp y opiniones de clientes */
+.duda { text-align: center; margin: 26px 0 0; }
+.op-lista { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.op-lista li { display: grid; align-content: space-between; gap: 18px; padding: 24px; border: 2px solid var(--line, #2E3139); border-radius: 22px; }
+.op-lista blockquote { margin: 0; font: 800 22px/1.2 var(--display); }
+.op-lista p { margin: 0; } .op-lista small { display: block; color: var(--muted); font-size: 14px; }
+.ar-op b small { font-size: 13px; font-weight: 600; }
+@media (max-width: 860px) { .op-lista { grid-template-columns: minmax(0, 1fr); } }
+
+/* Celular: la portada se compacta para que el teléfono de muestra se asome en la primera pantalla */
+@media (max-width: 620px) {
+  .solo-pc { display: none; }
+  .hero-band:not(.tarjeta-band) { padding-top: 26px; }
+  .hero-band:not(.tarjeta-band) .hero { gap: 20px; }
+  .hero-band:not(.tarjeta-band) .estrella { margin-bottom: 12px; }
+  .hero-band:not(.tarjeta-band) .lead { font-size: 17px; line-height: 1.45; margin-top: 12px; }
+  .hero-band:not(.tarjeta-band) .precio-hero { margin-top: 14px; }
+  .hero-band:not(.tarjeta-band) .ctas { margin-top: 16px; gap: 10px; }
+  .hero-band:not(.tarjeta-band) .ctas .btn { flex: 1 1 0; min-width: 0; min-height: 54px; padding: 6px 12px; font-size: 16px; line-height: 1.15; text-align: center; white-space: normal; text-wrap: balance; }
+  .hero-band:not(.tarjeta-band) .confianza { display: none; }
+}

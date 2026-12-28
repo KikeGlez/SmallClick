@@ -18,8 +18,8 @@
   const waNum = String(C.whatsapp || '').replace(/\D/g, '')
   const money = (n, c, dec = 0) => '$' + n.toLocaleString(c === 'MXN' ? 'es-MX' : 'en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec })
   const TRIAL = Number(AG.trialDays) || 0
-  // Misma regla que el inicio: moneda guardada, o pesos si el navegador está en español de México.
-  let cur = store.get('sc-cur') || (/-mx$/i.test(navigator.language || '') ? 'MXN' : 'USD')
+  // Misma regla que todo el sitio (ver SC_MONEDA en config.js).
+  let cur = window.SC_MONEDA ? window.SC_MONEDA.inicial() : 'MXN'
 
   // Giros: [español, inglés, color de su plantilla]
   const GIROS = [
@@ -69,11 +69,12 @@
       const extra = { basico: es ? 'Soporte por WhatsApp' : 'WhatsApp support', pro: es ? 'Roles: recepción y empleados' : 'Roles: front desk and staff', premium: es ? 'Tarjeta digital incluida · soporte prioritario' : 'Digital card included · priority support' }[pl.k]
       const precio = p[pl.k]
       return `<article class="plan ${pl.hot ? 'hot' : ''}" aria-labelledby="pl-${pl.k}">
-        ${pl.hot ? `<span class="tag">${es ? 'El más elegido' : 'Most popular'}</span>` : ''}
+        ${pl.hot ? `<span class="tag">${es ? 'Ideal para equipos' : 'Best for teams'}</span>` : ''}
         <h3 id="pl-${pl.k}">${esc(es ? pl.es : pl.en)}</h3>
         <p class="why">${esc(es ? pl.why_es : pl.why_en)}</p>
         <div class="price">${precio != null ? esc(money(precio, cur)) : '—'} <small>${cur} ${mes}</small></div>
         ${precio ? `<p class="dia">${es ? 'Equivale a' : 'That is'} ${esc(dia(precio))}</p>` : ''}
+        ${cur !== 'MXN' && AG.prices?.MXN?.[pl.k] ? `<p class="anual">${es ? 'Se cobra en pesos mexicanos' : 'Charged in Mexican pesos'}: ${esc(money(AG.prices.MXN[pl.k], 'MXN'))} MXN ${mes}</p>` : ''}
         ${anual[pl.k] ? `<p class="anual">${es ? 'o' : 'or'} ${AG.registro ? `<a href="${esc(registro(pl.k, 'anio'))}">` : ''}<b>${esc(money(anual[pl.k], cur))}</b> ${es ? 'al año · 2 meses gratis' : 'a year · 2 months free'}${AG.registro ? '</a>' : ''}</p>` : ''}
         <ul>${[personas, cuentas, extra].map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
         ${AG.registro
@@ -98,7 +99,7 @@
           <p>${es ? 'Cargamos tus servicios, precios, horario, logo y equipo. Tú solo compartes tu link y no piensas en pagos por ' + meses + ' meses.' : 'We load your services, prices, hours, logo and team. You just share your link and forget about payments for ' + meses + ' months.'}</p>
         </div>
         <ul class="ar-op">${PLANES.map((pl) => ar[pl.k] == null ? '' : `<li>
-          <span>${esc(es ? pl.es : pl.en)}</span><b>${esc(money(ar[pl.k], cur))}</b>
+          <span>${esc(es ? pl.es : pl.en)}</span><b>${esc(money(ar[pl.k], cur))} <small>${cur}</small></b>
           <a class="btn ${pl.hot ? 'primary' : ''}" target="_blank" rel="noopener" href="${esc(waLink(`Hola SmallClick, quiero el Paquete Arranque, plan ${pl.es}.`, `Hi SmallClick, I want the Starter Pack, ${pl.en} plan.`))}">${es ? 'Lo quiero' : 'I want it'}</a></li>`).join('')}</ul>`
       caja.hidden = false
     }
@@ -114,6 +115,18 @@
       a.href = waLink('Hola SmallClick, quiero probar la Agenda digital para mi negocio.', 'Hi SmallClick, I want to try the booking page for my business.')
       a.target = '_blank'; a.rel = 'noopener'
     })
+    // Botones "¿Dudas?" → WhatsApp con mensaje listo (sin número configurado, se esconden)
+    $$('[data-duda]').forEach((a) => {
+      a.hidden = !waNum
+      if (waNum) a.href = waLink('Hola SmallClick, tengo una duda sobre la Agenda digital.', 'Hi SmallClick, I have a question about the booking page.')
+    })
+
+    // Reseñas reales de config.js. Hablan de páginas web y diseño, y así se dice en la página.
+    const rs = (C.reviews || []).filter((r) => r && (r.headline_es || r.headline_en))
+    $('#opiniones').hidden = !rs.length
+    $('#opLista').innerHTML = rs.map((r) => `<li><blockquote>“${esc(es ? r.headline_es : r.headline_en)}”</blockquote>
+      <p><b>${esc(r.business)}</b><small>${esc(es ? r.about_es : r.about_en)}</small></p></li>`).join('')
+
     $$('.cur button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cur === cur)))
   }
 
@@ -123,7 +136,7 @@
     render()
   }
   $$('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.set)))
-  $$('.cur button').forEach((b) => b.addEventListener('click', () => { cur = b.dataset.cur; store.set('sc-cur', cur); render() }))
+  $$('.cur button').forEach((b) => b.addEventListener('click', () => { cur = b.dataset.cur; if (window.SC_MONEDA) window.SC_MONEDA.guardar(cur); render() }))
 
   // Barra fija del celular: aparece al pasar la portada y se esconde en los planes y el cierre
   const barra = $('#barraMovil')

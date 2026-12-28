@@ -17,7 +17,7 @@
   const L = () => root.dataset.lang
   const waNum = String(C.whatsapp || '').replace(/\D/g, '')
   const money = (n, c) => '$' + n.toLocaleString(c === 'MXN' ? 'es-MX' : 'en-US')
-  let cur = store.get('sc-cur') || (/-mx$/i.test(navigator.language || '') ? 'MXN' : 'USD')
+  let cur = window.SC_MONEDA ? window.SC_MONEDA.inicial() : 'MXN'
   if (TJ[cur] == null) cur = 'MXN'
   const waLink = () => 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(L() === 'es'
     ? 'Hola SmallClick, quiero mi Tarjeta digital.' : 'Hi SmallClick, I want my digital business card.')
@@ -27,6 +27,7 @@
     if (precio != null) {
       const html = `<b>${esc(money(precio, cur))}</b> <small>${cur} ${mes}</small>
         ${anual ? `<span class="anual">${es ? 'o' : 'or'} ${esc(money(anual, cur))} ${es ? 'al año · 2 meses gratis' : 'a year · 2 months free'}</span>` : ''}
+        ${cur !== 'MXN' && TJ.MXN ? `<span class="anual">${es ? 'Se cobra en pesos mexicanos' : 'Charged in Mexican pesos'}: ${esc(money(TJ.MXN, 'MXN'))} MXN ${mes}</span>` : ''}
         <span class="regalo">${es ? 'Gratis en el plan Premium de la agenda' : 'Free with the Premium booking plan'}</span>`
       $$('#tarjetaPrecio, #precioGrande').forEach((x) => { x.innerHTML = html })
       $('#barraPrecio').innerHTML = `<b>${esc(money(precio, cur))}</b> <small>${cur} ${mes}</small>`

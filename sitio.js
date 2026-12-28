@@ -107,10 +107,10 @@ const cbPct = () => Number(CB.percent) || 0;              // 0 = promo apagada
 const bundle = { landing: false, site: false };           // interruptores encendidos
 const withCare = (n) => Math.round(n * (1 - cbPct() / 100)); // precio con la promo, redondeado
 
-let cur = store.get('sc-cur') || (/-mx$/i.test(navigator.language || '') ? 'MXN' : 'USD');
+let cur = window.SC_MONEDA ? window.SC_MONEDA.inicial() : 'MXN';
 const money = (n, c) => '$' + n.toLocaleString(c === 'MXN' ? 'es-MX' : 'en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 const setCur = (c) => {
-  cur = c; store.set('sc-cur', c);
+  cur = c;
   const p = priceTable()[c], off = 1 - CONFIG.couponPercent / 100, l = L();
   const after = CONFIG.launch && CONFIG.launch.afterPrices && CONFIG.launch.afterPrices[c];
   $$('[data-after]').forEach((e) => {
@@ -129,7 +129,7 @@ const setCur = (c) => {
   $$('option[data-p]').forEach((o) => o.textContent = 'SmallClick ' + (o.dataset.p === 'site' ? 'Site' : 'Landing') + ' — ' + money(p[o.dataset.p], c) + ' ' + c);
   $$('.cur button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cur === c)));
 };
-$$('.cur button').forEach((b) => b.addEventListener('click', () => { setCur(b.dataset.cur); tick(); renderServices(); renderAgenda(); }));
+$$('.cur button').forEach((b) => b.addEventListener('click', () => { if (window.SC_MONEDA) window.SC_MONEDA.guardar(b.dataset.cur); setCur(b.dataset.cur); tick(); renderServices(); renderAgenda(); }));
 
 // Textos de la promo Care: aviso arriba de los precios, interruptores, nota en Care y casilla del formulario
 function renderCarePromo(p, c, l) {
@@ -693,6 +693,8 @@ function renderAgenda() {
   // Tarjetas de productos del inicio: precio de la agenda y de la tarjeta digital.
   const mes = es ? 'al mes' : 'a month';
   $$('[data-prod-precio="agenda"]').forEach((x) => { if (p && p.basico) x.textContent = `${es ? 'Desde' : 'From'} ${money(p.basico, cur)} ${cur} ${mes}${trial ? (es ? ` · ${trial} días gratis` : ` · ${trial} days free`) : ''}`; });
+  // Botones "Crea mi agenda desde…": el precio sale de config.js, en la moneda del visitante.
+  $$('[data-crea-agenda]').forEach((x) => { x.textContent = (es ? 'Crea mi agenda' : 'Create my booking page') + (p && p.basico ? ` ${es ? 'desde' : 'from'} ${money(p.basico, cur)} ${mes}` : ''); });
   const tj = (ag.tarjeta || {})[cur];
   $$('[data-prod-precio="tarjeta"]').forEach((x) => { if (tj != null) x.textContent = `${money(tj, cur)} ${cur} ${mes} · ${es ? 'gratis en Premium' : 'free with Premium'}`; });
   const wa = $('#agWa');

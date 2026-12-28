@@ -285,3 +285,20 @@ window.SC_CONFIG = {
   // 11) Segundos antes de que aparezca el popup de cotización (0 = nunca automático)
   quotePopupDelay: 25
 };
+
+/* ---------- Moneda inicial (la usan todas las páginas) ----------
+   1. Lo que la persona eligió con el botón USD / MXN.
+   2. Pesos si su celular o computadora está en horario de México, o en español de México.
+   3. Si no, dólares.
+   Solo se guarda cuando la persona toca el botón ("sc-moneda"). La clave vieja "sc-cur" ya no se
+   lee: se guardaba sola y dejaba en dólares a visitantes de México. */
+window.SC_MONEDA = {
+  inicial() {
+    try { const g = localStorage.getItem('sc-moneda'); if (g === 'MXN' || g === 'USD') return g; } catch (e) {}
+    let zona = '';
+    try { zona = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    const mexico = /^(Mexico\/.+|America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Ensenada|Santa_Isabel))$/.test(zona);
+    return mexico || /-mx$/i.test(navigator.language || '') ? 'MXN' : 'USD';
+  },
+  guardar(c) { try { localStorage.setItem('sc-moneda', c); } catch (e) {} }
+};
