@@ -190,7 +190,7 @@ h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em
 .extra { background: var(--raised); border: 1px dashed var(--line); border-radius: 18px; padding: 20px 22px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
 .extra b { font: 800 20px var(--display); display: block; } .extra p { color: var(--muted); }
 .extra .btn { min-height: 46px; }
-@media (max-width: 920px) { .plans { grid-template-columns: minmax(0, 1fr); } .plan.hot { transform: none; order: -1; } }
+@media (max-width: 920px) { .plans { grid-template-columns: minmax(0, 1fr); } .plan.hot { transform: none; } }
 
 /* ---------- barra fija en celular ---------- */
 .barra-movil { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 30; display: none; align-items: center; justify-content: space-between; gap: 12px;
@@ -302,11 +302,6 @@ h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em
 .tj-galeria a:hover img, .tj-galeria a:focus-visible img { transform: translateY(-6px) rotate(-1deg); }
 .tj-galeria b { font-size: 18px; } .tj-galeria span { font-size: 14px; opacity: .85; }
 @media (max-width: 760px) { .tj-galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.tj-precio-caja { display: grid; gap: 28px; align-items: center; }
-@media (min-width: 900px) { .tj-precio-caja { grid-template-columns: 1fr 1fr; } }
-.tj-plan { display: grid; gap: 14px; justify-items: start; padding: 26px; border-radius: 24px; border: 2px solid currentColor; }
-.tj-plan .tarjeta-precio b { font-size: 52px; }
-.tj-premium { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .tj-galeria img { transition: none; } }
 .anual a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -331,3 +326,33 @@ h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em
   .hero-band:not(.tarjeta-band) .ctas .btn { flex: 1 1 0; min-width: 0; min-height: 54px; padding: 6px 12px; font-size: 16px; line-height: 1.15; text-align: center; white-space: normal; text-wrap: balance; }
   .hero-band:not(.tarjeta-band) .confianza { display: none; }
 }
+
+/* Tarjeta digital: planes en segundo lugar y portada compacta en celular */
+@media (prefers-color-scheme: dark) { .tarjeta-band.hero-band h1 em { color: #FF8A6B; } }
+@media (max-width: 620px) {
+  .tarjeta-band.hero-band { padding-top: 26px; padding-bottom: 26px; }
+  .tarjeta-band .tarjeta-wrap { gap: 16px; }
+  .tarjeta-band .estrella { margin-bottom: 12px; }
+  .tarjeta-band .tj-sub, .tarjeta-band .tarjeta-lista, .tarjeta-band .regalo { display: none; }
+  .tarjeta-band .lead { font-size: 17px; line-height: 1.45; margin: 12px 0; }
+  .tarjeta-band .ctas { margin-top: 14px; gap: 10px; }
+  .tarjeta-band .ctas .btn { flex: 1 1 0; min-width: 0; min-height: 54px; padding: 6px 12px; font-size: 16px; line-height: 1.15; text-align: center; white-space: normal; text-wrap: balance; }
+  .tarjeta-band .tarjeta-estilos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding-bottom: 0; }
+  .tarjeta-band .tarjeta-estilos img { border-width: 2px; border-radius: 12px; }
+  .tarjeta-band .tarjeta-estilos li { font-size: 12px; }
+  .tarjeta-band .tarjeta-estilos li:nth-child(even) { margin-top: 12px; }
+}
+
+/* Celular: tarjetas de planes compactas, del precio más bajo al más alto, fáciles de comparar */
+@media (max-width: 620px) {
+  .planes-band { padding-top: 34px; }
+  .planes-band .plans { margin-top: 26px; gap: 20px; }
+  .planes-band .plan, .planes-band .plan.hot { padding: 22px 20px; gap: 8px; }
+  .planes-band .plan.hot { box-shadow: 6px 6px 0 0 var(--click); padding-top: 28px; }
+  .planes-band .price { font-size: 46px; }
+  .planes-band .anual { margin-top: 0; }
+  .planes-band .anual a { display: inline-block; padding: 11px 0; }
+  .planes-band .plan ul { gap: 7px; margin: 4px 0 8px; }
+  .tj-planes .plan.hot ul { display: none; }   /* el anual trae lo mismo que el mensual */
+}
+@media (max-width: 380px) { [data-duda] { white-space: normal; text-align: center; padding-left: 16px !important; padding-right: 16px !important; } }

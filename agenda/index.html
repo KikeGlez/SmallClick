@@ -22,7 +22,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FF5A36'/%3E%3Cpath d='M26 22 L26 50 L33 43.5 L38 53 L43.5 50.5 L38.5 41 L48 41 Z' fill='%2315171C' stroke='%2315171C' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="../fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="agenda.css?v=9">
+<link rel="stylesheet" href="agenda.css?v=10">
 <link rel="stylesheet" href="../productos.css?v=3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Agenda digital SmallClick","description":"Página de citas en línea para negocios: apartados 24/7, confirmación por WhatsApp y agenda sin empalmes.","brand":{"@type":"Brand","name":"SmallClick"},"offers":{"@type":"AggregateOffer","priceCurrency":"MXN","lowPrice":"59","highPrice":"129","offerCount":"3"},"url":"https://smallclick.com.mx/agenda/"}</script>
 <!-- El idioma guardado se aplica antes de pintar, para que no "parpadee" -->
@@ -124,6 +124,25 @@
  </div>
 </section>
 
+<!-- ===== PLANES (precios, límites y prueba gratis desde config.js) ===== -->
+<section class="band planes-band" id="planes">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <p class="estrella"><span aria-hidden="true">★</span> <span id="pruebaTxt"></span></p>
+    <h2><span class="en">Less than a coffee a week.</span><span class="es">Menos que un café a la semana.</span></h2>
+   </div>
+   <div class="cur" role="group" aria-label="Currency / Moneda"><button type="button" data-cur="USD" aria-pressed="false">USD $</button><button type="button" data-cur="MXN" aria-pressed="true">MXN $</button></div>
+  </div>
+  <div class="plans" id="plans"></div>
+  <p class="duda"><a class="btn" data-duda href="#faq" target="_blank" rel="noopener" hidden><span class="en">Questions? WhatsApp us</span><span class="es">¿Dudas? Pregunta por WhatsApp</span></a></p>
+  <ul class="todos" id="todos"></ul>
+  <div class="arranque" id="arranque" hidden></div>
+  <div class="extras" id="extras"></div>
+  <p class="small"><span class="en">Monthly plans. Cancel anytime. Your data is yours and is never deleted.</span><span class="es">Planes mensuales. Cancela cuando quieras. Tus datos son tuyos y nunca se borran.</span></p>
+ </div>
+</section>
+
 <!-- ===== ¿TE SUENA? ===== -->
 <section class="band ink" id="dolor">
  <div class="wrap">
@@ -218,25 +237,6 @@
   <h2><span class="en">They already work with SmallClick.</span><span class="es">Ya trabajan con SmallClick.</span></h2>
   <p class="lead"><span class="en">Real reviews from clients of our websites and design.</span><span class="es">Reseñas reales de clientes de nuestras páginas web y diseño.</span></p>
   <ul class="op-lista" id="opLista"></ul>
- </div>
-</section>
-
-<!-- ===== PLANES (precios, límites y prueba gratis desde config.js) ===== -->
-<section class="band planes-band" id="planes">
- <div class="wrap">
-  <div class="head">
-   <div>
-    <p class="estrella"><span aria-hidden="true">★</span> <span id="pruebaTxt"></span></p>
-    <h2><span class="en">Less than a coffee a week.</span><span class="es">Menos que un café a la semana.</span></h2>
-   </div>
-   <div class="cur" role="group" aria-label="Currency / Moneda"><button type="button" data-cur="USD" aria-pressed="false">USD $</button><button type="button" data-cur="MXN" aria-pressed="true">MXN $</button></div>
-  </div>
-  <div class="plans" id="plans"></div>
-  <p class="duda"><a class="btn" data-duda href="#faq" target="_blank" rel="noopener" hidden><span class="en">Questions? WhatsApp us</span><span class="es">¿Dudas? Pregunta por WhatsApp</span></a></p>
-  <ul class="todos" id="todos"></ul>
-  <div class="arranque" id="arranque" hidden></div>
-  <div class="extras" id="extras"></div>
-  <p class="small"><span class="en">Monthly plans. Cancel anytime. Your data is yours and is never deleted.</span><span class="es">Planes mensuales. Cancela cuando quieras. Tus datos son tuyos y nunca se borran.</span></p>
  </div>
 </section>
 
