@@ -356,3 +356,38 @@ h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em
   .tj-planes .plan.hot ul { display: none; }   /* el anual trae lo mismo que el mensual */
 }
 @media (max-width: 380px) { [data-duda] { white-space: normal; text-align: center; padding-left: 16px !important; padding-right: 16px !important; } }
+
+/* ===== ¿QUÉ PLAN ME CONVIENE? (ejemplos, quién ve qué y cómo se agrega al equipo) ===== */
+#cual-plan .lead-cp { max-width: 46em; margin: 14px 0 0; font-size: 18px; color: var(--muted); }
+#cual-plan .lead-cp b { color: var(--ink); }
+.ejemplos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 32px; }
+.ej { background: var(--raised); border: 1px solid var(--line); border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+.ej.hot { border: 2px solid light-dark(#15171C, #000); box-shadow: 8px 8px 0 0 var(--click); }
+.ej-plan { margin: 0; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--click-strong); }
+.ej-plan b { text-transform: none; letter-spacing: 0; color: var(--ink); }
+.ej h3 { font-size: 24px; }
+.ej > p { margin: 0; }
+.ej-10 { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; background: var(--paper); border-radius: 16px; padding: 14px; margin: 4px 0; }
+.ej-10 .hora { margin: 0; font: 800 20px/1 var(--display); background: var(--ink); color: var(--paper); border-radius: 10px; padding: 8px 10px; }
+.ej-10 ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ej-10 li { display: grid; gap: 2px; padding: 8px 12px; border-radius: 12px; font-size: 15px; border-left: 5px solid; }
+.ej-10 li.ok { background: light-dark(#E3F5EF, #13302A); border-color: var(--mint); }
+.ej-10 li.no { background: light-dark(#FDE7E2, #3A1F1A); border-color: var(--click-strong); }
+.ej-10 li span { color: var(--muted); font-size: 14px; }
+.ej-inc { list-style: none; padding: 0; margin: auto 0 0; display: grid; gap: 6px; font-size: 15px; }
+.ej-inc li::before { content: "✓ "; color: var(--mint); font-weight: 700; }
+.sub-cp { margin-top: 48px; font-size: 26px; }
+.roles-cp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.roles-cp article { background: var(--raised); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+.roles-cp .rol { margin: 0 0 6px; font: 800 19px/1.2 var(--display); }
+.roles-cp article p:last-child { margin: 0; font-size: 16px; }
+.nota-cp { margin: 16px 0 0; padding: 12px 16px; border-radius: 14px; background: var(--sunny-soft); font-size: 16px; }
+.pasos-cp { margin: 18px 0 0; padding: 0; list-style: none; counter-reset: paso; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.pasos-cp li { counter-increment: paso; background: var(--raised); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px 20px 64px; position: relative; font-size: 16px; }
+.pasos-cp li::before { content: counter(paso); position: absolute; left: 18px; top: 18px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--click); color: var(--on-click); font: 800 17px/1 var(--display); }
+@media (max-width: 920px) {
+  .ejemplos, .roles-cp, .pasos-cp { grid-template-columns: minmax(0, 1fr); }
+  .ej { padding: 22px; }
+  .sub-cp { margin-top: 36px; }
+}

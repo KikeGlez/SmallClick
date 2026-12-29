@@ -43,6 +43,8 @@
 
   function render() {
     const es = L() === 'es', p = (AG.prices || {})[cur] || {}, anual = (AG.annual || {})[cur] || {}
+    // Precios en los ejemplos de "¿Qué plan me conviene?" (misma moneda que los planes)
+    $$('[data-precio-plan]').forEach((el) => { const v = p[el.dataset.precioPlan]; el.textContent = v ? `${money(v, cur)} ${es ? 'al mes' : 'a month'}` : '' })
     const lim = AG.limits || {}
     const mes = es ? '/ mes' : '/ month'
     const dia = (n) => money(n / 30, cur, 2) + (es ? ' al día' : ' a day')
