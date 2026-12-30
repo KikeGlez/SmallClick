@@ -51,8 +51,9 @@ window.SC_CONFIG = {
   couponPercent: 8,
 
   // 7) WhatsApp con lada, solo dígitos (ej. "5215512345678"). Vacío = sin botón.
+  //    Este es el número del chatbot (contesta la IA; lo que pide una persona se ve en el panel de la Agenda).
   //    Al llenarlo aparece: botón flotante verde, WhatsApp en el menú de celular y en el pie de página.
-  whatsapp: "523328043711",
+  whatsapp: "5213315995889",
 
   // 7b) Redes sociales (enlace completo). Vacío = no se muestra ese ícono en el pie de página.
   social: {
