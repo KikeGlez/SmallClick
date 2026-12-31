@@ -22,7 +22,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FF5A36'/%3E%3Cpath d='M26 22 L26 50 L33 43.5 L38 53 L43.5 50.5 L38.5 41 L48 41 Z' fill='%2315171C' stroke='%2315171C' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="../fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="agenda.css?v=11">
+<link rel="stylesheet" href="agenda.css?v=12">
 <link rel="stylesheet" href="../productos.css?v=3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Agenda digital SmallClick","description":"Página de citas en línea para negocios: apartados 24/7, confirmación por WhatsApp y agenda sin empalmes.","brand":{"@type":"Brand","name":"SmallClick"},"offers":{"@type":"AggregateOffer","priceCurrency":"MXN","lowPrice":"59","highPrice":"129","offerCount":"3"},"url":"https://smallclick.com.mx/agenda/"}</script>
 <!-- El idioma guardado se aplica antes de pintar, para que no "parpadee" -->
@@ -341,8 +341,11 @@
 </footer>
 
 <!-- Barra fija en celular: el precio y el botón siempre a la mano -->
+<!-- WhatsApp de SmallClick (contesta el asistente). Lo muestra el script si config.js trae número. -->
+<a class="wa-flot" data-duda href="#" hidden target="_blank" rel="noopener" aria-label="Hablar con SmallClick por WhatsApp"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
 <div class="barra-movil" id="barraMovil">
  <span id="barraPrecio"></span>
+ <a class="barra-wa" data-duda href="#" hidden target="_blank" rel="noopener" aria-label="Hablar con SmallClick por WhatsApp"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
  <a class="btn primary" data-wa="agenda" href="#planes"><span class="en">Get started</span><span class="es">Empieza ya</span></a>
 </div>
 

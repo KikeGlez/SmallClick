@@ -391,3 +391,20 @@ h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em
   .ej { padding: 22px; }
   .sub-cp { margin-top: 36px; }
 }
+
+/* WhatsApp de SmallClick: flotante en computadora; en celular va dentro de la barra de abajo */
+.wa-flot { position: fixed; right: 18px; bottom: 18px; z-index: 31; width: 58px; height: 58px; border-radius: 50%; background: #25D366;
+  display: grid; place-items: center; border: 2px solid #15171C; box-shadow: var(--pop); transition: transform .15s; }
+.wa-flot:hover { transform: translate(-2px, -2px); }
+.wa-flot svg, .barra-wa svg { width: 30px; height: 30px; }
+.barra-wa { flex: none; width: 48px; height: 48px; border-radius: 50%; background: #25D366; display: grid; place-items: center; margin-left: auto; }
+.barra-wa svg { width: 26px; height: 26px; }
+@media (max-width: 760px) { .wa-flot { display: none !important; } }
+@media (min-width: 761px) { .barra-wa { display: none !important; } }
+/* Con el botón de WhatsApp en la barra, el precio se compacta para que quepa en una línea */
+@media (max-width: 760px) {
+  .barra-movil { gap: 8px; padding-left: 16px; }
+  .barra-movil #barraPrecio { white-space: nowrap; font-size: 13px; }
+  .barra-movil #barraPrecio b { font-size: 18px; }
+  .barra-movil .btn { padding: 0 16px; }
+}

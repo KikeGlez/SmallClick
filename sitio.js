@@ -572,7 +572,8 @@ function pickBiz(k) {
   dlg.classList.add('step2'); setTimeout(() => $('#q-name').focus(), 50);
 }
 document.addEventListener('click', (e) => {
-  if (e.target.closest('[data-quote]')) { openQuote(); return; }
+  const q = e.target.closest('[data-quote]')
+  if (q && !String(q.href || '').startsWith('https://wa.me/')) { e.preventDefault(); openQuote(); return; }   // con WhatsApp, el enlace abre el chat
   const b = e.target.closest('[data-biz]'); if (!b) return;
   if (b.closest('#chips')) pickBiz(b.dataset.biz); else openQuote(b.dataset.biz);
 });
@@ -673,8 +674,13 @@ function renderServices() {
   $('#svcGrid').innerHTML = list.map((x) => {
     const ic = SVC_ICONS[x.icon] ? `<span class="svc-ic">${icon(SVC_ICONS[x.icon])}</span>` : '';
     const from = x.fromPrice && p[x.fromPrice] ? `<span class="svc-from">${es ? 'Desde' : 'From'} ${esc(money(p[x.fromPrice], cur))} ${cur}</span>` : '';
-    const label = x['cta_' + l] || (es ? 'Cotizar gratis' : 'Get a free quote');
-    const go = x.link ? `<a class="svc-go" href="${esc(ruta(x.link))}">${esc(label)} →</a>` : `<button class="svc-go" type="button" data-quote>${esc(label)} →</button>`;
+    // Sin página propia: "Hablar con SmallClick" abre el WhatsApp del asistente con el servicio ya escrito.
+    const numWa = String(CONFIG.whatsapp || '').replace(/\D/g, '');
+    const label = x['cta_' + l] || (numWa ? (es ? 'Hablar con SmallClick' : 'Talk to SmallClick') : (es ? 'Cotizar gratis' : 'Get a free quote'));
+    const textoWa = es ? `Hola SmallClick, quiero información de: ${x.title_es || ''}.` : `Hi SmallClick, I want info about: ${x.title_en || ''}.`;
+    const go = x.link ? `<a class="svc-go" href="${esc(ruta(x.link))}">${esc(label)} →</a>`
+      : numWa ? `<a class="svc-go" href="${esc('https://wa.me/' + numWa + '?text=' + encodeURIComponent(textoWa))}" target="_blank" rel="noopener">${esc(label)} →</a>`
+      : `<button class="svc-go" type="button" data-quote>${esc(label)} →</button>`;
     return `<article class="svc">${ic}<h3>${esc(x['title_' + l] || '')}</h3><p>${esc(x['text_' + l] || '')}</p>${from}${go}</article>`;
   }).join('');
   $('#services').hidden = false;
@@ -766,6 +772,9 @@ function renderFooter() {
   $('#footNav').innerHTML = $$('header .bar nav a, header .productos a:not([aria-current])').map((a) => `<li><a href="${a.getAttribute('href')}">${a.innerHTML}</a></li>`).join(''); // mismos enlaces que el menú
   setContact($('#footMail'), 'mail'); $('#footMail').parentElement.hidden = !CONFIG.email;
   setContact($('#footWa'), 'wa'); $('#footWaLi').hidden = !waNum;
+  // Pie de página: "Hablar con SmallClick" va al WhatsApp del asistente (si no hay número, abre el formulario).
+  const hablar = $('#footHablar')
+  if (hablar && waNum) { hablar.href = waLink(); hablar.target = '_blank'; hablar.rel = 'noopener'; $('#footWaLi').hidden = true }
   const soc = CONFIG.social || {};
   $('#footSoc').innerHTML = Object.keys(SOC_ICONS).filter((k) => soc[k]).map((k) =>
     `<a href="${esc(soc[k])}" target="_blank" rel="noopener" aria-label="${k[0].toUpperCase() + k.slice(1)}">${icon(SOC_ICONS[k])}</a>`).join('');
